@@ -5137,3 +5137,13 @@ html {
 }
 
 
+
+/* ===== Cards animated by js/card-motion.js ===== */
+/* Motion owns transform (and opacity until the card is in), so CSS must not transition them. */
+[data-motion] {
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+
+[data-motion="in"] {
+  transition-property: color, background-color, border-color, box-shadow, opacity !important;
+}

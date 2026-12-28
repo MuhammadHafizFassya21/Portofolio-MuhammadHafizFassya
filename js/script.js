@@ -90,6 +90,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     const target = document.querySelector(targetId);
     if (!target) return;
     e.preventDefault();
+    if (window.smoothScroll) {
+      window.smoothScroll.scrollTo(target);
+      return;
+    }
     target.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
   });
 });
@@ -349,11 +353,9 @@ if (filterBtns.length > 0) {
           card.classList.remove('project-hidden');
           setTimeout(() => {
             card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
           }, 10);
         } else {
           card.style.opacity = '0';
-          card.style.transform = 'translateY(20px)';
           setTimeout(() => {
             card.classList.add('project-hidden');
           }, 300);

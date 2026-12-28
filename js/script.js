@@ -1336,7 +1336,7 @@ const translations = {
     hero: {
       greeting: "Hello Everyone",
       intro: "I am",
-      subtitle: "Data Science & Data Engineering Student | Informatics Student",
+      subtitle: "Informatics Student · Data Engineering & Data Science",
       connect: "Let's connect"
     },
     heading: {
@@ -1655,7 +1655,7 @@ const translations = {
     hero: {
       greeting: "Halo Semuanya",
       intro: "Saya",
-      subtitle: "Mahasiswa Data Science & Data Engineering | Mahasiswa Informatika",
+      subtitle: "Mahasiswa Informatika · Data Engineering & Data Science",
       connect: "Mari terhubung"
     },
     heading: {

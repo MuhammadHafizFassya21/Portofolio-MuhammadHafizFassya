@@ -2,9 +2,10 @@
 (function () {
   'use strict';
 
-  // Without Motion, or with reduced motion, cards stay visible and keep their CSS hover.
+  // Without Motion, cards stay visible and keep their CSS hover.
   if (!window.Motion) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Runs even under prefers-reduced-motion (owner's choice): Windows reports it whenever its
+  // animation effects are off, which switched this off on desktop.
 
   var animate = Motion.animate;
   var HOVER_CARDS = '.project-card, .cert-card, .content-card, .ambassador-card, .cam-stat, ' +
@@ -20,19 +21,40 @@
     return Math.min(row.indexOf(card), 4) * 0.08;
   }
 
+  document.querySelectorAll(HOVER_CARDS).forEach(function (card) { card.classList.add('motion-hover'); });
+
   document.querySelectorAll(HOVER_CARDS + ', ' + PANELS).forEach(function (card) {
-    card.dataset.motion = 'waiting';
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(40px)';
+    // Slide only, never fade: a card hidden until it is in view blinks on a fast scroll.
+    card.dataset.motion = '';
+    card.style.transform = 'translateY(70px)';
 
     Motion.inView(card, function () {
-      var delay = rowDelay(card);
-      animate(card, { y: [40, 0] }, { type: 'spring', stiffness: 120, damping: 18, delay: delay });
-      animate(card, { opacity: 1 }, { duration: 0.5, delay: delay }).then(function () {
-        card.dataset.motion = 'in';
-      });
-    }, { margin: '0px 0px -8% 0px' });
+      animate(card, { y: [70, 0] }, { type: 'spring', stiffness: 90, damping: 16, delay: rowDelay(card) });
+    });
   });
+
+  // Cards passing under a resting cursor must not light up: no hover while the page moves fast.
+  var root = document.documentElement;
+  var lastY = window.scrollY;
+  var lastMove = 0;
+  var settle;
+  // As soon as the mouse really moves, cards are hoverable and clickable again.
+  window.addEventListener('pointermove', function (event) {
+    if (!event.movementX && !event.movementY) return;
+    lastMove = performance.now();
+    root.classList.remove('is-scrolling');
+  }, { passive: true });
+  window.addEventListener('scroll', function () {
+    var distance = Math.abs(window.scrollY - lastY);
+    lastY = window.scrollY;
+    // The slow tail of a smooth scroll must not block clicks.
+    if (distance < 3 || performance.now() - lastMove < 300) return;
+    root.classList.add('is-scrolling');
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      root.classList.remove('is-scrolling');
+    }, 100);
+  }, { passive: true });
 
   Motion.hover(HOVER_CARDS, function (card) {
     var spring = { type: 'spring', stiffness: 320, damping: 20 };

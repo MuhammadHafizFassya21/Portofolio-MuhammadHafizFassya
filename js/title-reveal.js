@@ -2,9 +2,10 @@
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
-  // Without GSAP, or with reduced motion, titles simply stay visible.
+  // Without GSAP, titles simply stay visible.
   if (!window.gsap || !window.ScrollTrigger) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Runs even under prefers-reduced-motion (owner's choice): Windows reports it whenever its
+  // animation effects are off, which switched this off on desktop.
 
   gsap.registerPlugin(ScrollTrigger);
 

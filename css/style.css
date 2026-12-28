@@ -5139,11 +5139,13 @@ html {
 
 
 /* ===== Cards animated by js/card-motion.js ===== */
-/* Motion owns transform (and opacity until the card is in), so CSS must not transition them. */
+/* Motion owns transform, so CSS must not transition it. */
 [data-motion] {
-  transition-property: color, background-color, border-color, box-shadow !important;
+  transition-property: color, background-color, border-color, box-shadow, opacity !important;
 }
 
-[data-motion="in"] {
-  transition-property: color, background-color, border-color, box-shadow, opacity !important;
+@media (hover: hover) {
+  .is-scrolling .motion-hover {
+    pointer-events: none;
+  }
 }

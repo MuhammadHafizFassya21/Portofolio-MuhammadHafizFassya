@@ -85,11 +85,7 @@
   }
 
   function captionOf(trigger) {
-    var fromData = trigger.getAttribute('data-cam-caption');
-    if (fromData) return fromData;
-    var figure = trigger.closest('.cam-proof');
-    var caption = figure ? figure.querySelector('.cam-proof__caption') : null;
-    return caption ? caption.textContent.trim() : 'Insight screenshot';
+    return trigger.getAttribute('data-cam-caption') || 'Insight screenshot';
   }
 
   function srcOf(trigger) {
@@ -210,4 +206,66 @@
   } else {
     collectTriggers();
   }
+})();
+
+/* Monthly trend chart: redrawn at its real pixel size so labels never shrink. */
+(function () {
+  'use strict';
+
+  var root = document.getElementById('content-analytics');
+  var box = root && root.querySelector('[data-cam-chart]');
+  if (!box) return;
+
+  var DATA = [['Jan', 8.2], ['Feb', 9.1], ['Mar', 8.6], ['Apr', 10.4], ['Mei', 11.2],
+    ['Jun', 12.8], ['Jul', 18.8], ['Agu', 13.6], ['Sep', 19]]; // ribu tayangan per hari
+  var PEAKS = ['Jul', 'Sep'];
+  var H, LEFT = 36, RIGHT = 20, TOP = 28, BOTTOM = 30, MAX = 20;
+  var range = DATA.length;
+
+  function y(value) { return TOP + (1 - value / MAX) * (H - TOP - BOTTOM); }
+
+  function draw() {
+    var width = box.clientWidth;
+    if (!width) return;
+    H = box.clientHeight;
+
+    var pts = DATA.slice(-range).map(function (d, i, all) {
+      return { label: d[0], x: LEFT + i * (width - LEFT - RIGHT) / (all.length - 1), y: y(d[1]) };
+    });
+    var line = pts.reduce(function (path, p, i) {
+      if (!i) return 'M' + p.x + ',' + p.y;
+      var prev = pts[i - 1], mid = (prev.x + p.x) / 2;
+      return path + ' C' + mid + ',' + prev.y + ' ' + mid + ',' + p.y + ' ' + p.x + ',' + p.y;
+    }, '');
+
+    box.innerHTML =
+      '<svg width="' + width + '" height="' + H + '" aria-hidden="true">' +
+      '<defs><linearGradient id="camAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#00ff88" stop-opacity="0.28"/>' +
+      '<stop offset="1" stop-color="#00ff88" stop-opacity="0"/></linearGradient></defs>' +
+      [0, 5, 10, 15, 20].map(function (v) {
+        return '<line x1="' + LEFT + '" x2="' + (width - RIGHT) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' +
+          '<text x="0" y="' + (y(v) + 4) + '">' + (v ? v + 'K' : 0) + '</text>';
+      }).join('') +
+      '<path fill="url(#camAreaGrad)" d="' + line + ' L' + pts[pts.length - 1].x + ',' + y(0) + ' L' + LEFT + ',' + y(0) + ' Z"/>' +
+      '<path class="cam-chart__line" d="' + line + '"/>' +
+      pts.map(function (p) {
+        var peak = PEAKS.indexOf(p.label) !== -1;
+        return '<text x="' + p.x + '" y="' + (H - 8) + '" text-anchor="middle">' + p.label + '</text>' +
+          (peak ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="5"/>' +
+            '<text class="cam-chart__peak" x="' + p.x + '" y="' + (p.y - 12) + '" text-anchor="middle">19K</text>' : '');
+      }).join('') +
+      '</svg>';
+  }
+
+  var buttons = root.querySelectorAll('[data-cam-range]');
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      range = Number(button.getAttribute('data-cam-range'));
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+      draw();
+    });
+  });
+
+  new ResizeObserver(draw).observe(box);
 })();

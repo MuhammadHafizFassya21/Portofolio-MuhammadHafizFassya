@@ -1,0 +1,100 @@
+# Panel admin: https://muhammadhafizfassya21.github.io/Portofolio-MuhammadHafizFassya/admin/
+backend:
+  name: github
+  repo: MuhammadHafizFassya21/Portofolio-MuhammadHafizFassya
+  branch: main
+  auth_methods: [token]
+
+site_url: https://muhammadhafizfassya21.github.io/Portofolio-MuhammadHafizFassya/
+media_folder: /images
+public_folder: /images
+
+# Gambar yang diunggah dikecilkan dan diubah ke WebP secara otomatis.
+media_libraries:
+  all:
+    transformations:
+      raster_image: { format: webp, quality: 85, width: 1600, height: 1600 }
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: certificates
+    label: Sertifikat
+    label_singular: Sertifikat
+    description: Urutan di web adalah kebalikan daftar ini. Yang paling bawah (terbaru) tampil pertama.
+    file: /data/certificates.json
+    identifier_field: title
+    summary: '{{title}} — {{issuer}}'
+    fields:
+      - { name: title, label: Judul }
+      - { name: type, label: Jenis, hint: 'Contoh: SEMINAR PARTICIPANT, PROGRAM COMPLETION' }
+      - { name: type_id, label: Jenis (Indonesia), required: false, hint: Jika kosong memakai Jenis. }
+      - { name: issuer, label: Penerbit }
+      - { name: date, label: Tanggal, required: false, hint: 'Ditampilkan persis seperti ditulis. Contoh: December 1, 2026' }
+      - { name: image, label: Gambar sertifikat, widget: image }
+      - { name: takeaway, label: Pencapaian / Key Takeaways, widget: text, required: false }
+      - { name: skills, label: Keterampilan, label_singular: Keterampilan, widget: list, required: false, field: { name: skill, label: Keterampilan } }
+
+  - name: projects
+    label: Project
+    label_singular: Project
+    description: Urutan di web adalah kebalikan daftar ini. Yang paling bawah (terbaru) tampil pertama.
+    file: /data/projects.json
+    identifier_field: title
+    summary: '{{title}} — {{category}}'
+    fields:
+      - { name: title, label: Judul }
+      - { name: description, label: Deskripsi singkat, widget: text, hint: Tampil di kartu. }
+      - { name: title_en, label: Judul (Inggris), required: false, hint: Jika kosong memakai Judul. }
+      - { name: description_en, label: Deskripsi (Inggris), widget: text, required: false, hint: Jika kosong memakai Deskripsi singkat. }
+      - { name: title_id, label: Judul (Indonesia), required: false, hint: Jika kosong memakai Judul. }
+      - { name: description_id, label: Deskripsi (Indonesia), widget: text, required: false, hint: Jika kosong memakai Deskripsi singkat. }
+      - { name: detail, label: Deskripsi panjang, widget: text, required: false, hint: 'Tampil di popup Details untuk semua bahasa. Jika kosong memakai deskripsi di atas.' }
+      # Must match the data-filter buttons in index.html.
+      - { name: category, label: Kategori, widget: select, options: [ML, AI, Web, Mobile] }
+      - name: status
+        label: Status
+        widget: select
+        required: false
+        options:
+          - { label: Aktif, value: active }
+          - { label: Dirawat, value: maintained }
+          - { label: Eksperimental, value: experimental }
+          - { label: Diarsipkan, value: archived }
+      - { name: image, label: Gambar sampul, widget: image }
+      - { name: tags, label: Teknologi di kartu, label_singular: Teknologi, widget: list, required: false, hint: Sebaiknya 3–4 saja., field: { name: tag, label: Teknologi } }
+      - { name: tech, label: Tech stack lengkap, label_singular: Teknologi, widget: list, required: false, hint: Tampil di popup. Jika kosong memakai teknologi di kartu., field: { name: item, label: Teknologi } }
+      - { name: features, label: Fitur utama, label_singular: Fitur, widget: list, required: false, field: { name: feature, label: Fitur } }
+      - { name: screenshots, label: Screenshot, label_singular: Screenshot, widget: list, required: false, field: { name: src, label: Gambar, widget: image } }
+      - { name: github, label: Link GitHub, widget: string, type: url, required: false }
+      - { name: demo, label: Link demo, widget: string, required: false, hint: 'Contoh: https://nama-project.vercel.app' }
+      - name: simulator
+        label: Simulator bawaan
+        widget: select
+        required: false
+        hint: Kosongkan untuk project baru. Jika diisi, menggantikan link demo di popup.
+        options:
+          - { label: Deteksi fraud, value: fraud }
+          - { label: CRUD mahasiswa, value: crud }
+          - { label: Katalog UMKM, value: umkm }
+      - name: architecture
+        label: Arsitektur
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - name: diagram
+            label: Diagram
+            label_singular: Komponen
+            widget: list
+            required: false
+            summary: '{{name}} — {{tech}}'
+            fields:
+              - { name: name, label: Nama }
+              - { name: tech, label: Teknologi }
+              - { name: icon, label: Ikon, required: false, hint: 'Kelas Font Awesome, contoh: fas fa-database. Boleh kosong.' }
+          - { name: data_flow, label: Alur data, label_singular: Langkah, widget: list, required: false, field: { name: step, label: Langkah } }
+          - { name: why, label: Alasan memilih teknologi, label_singular: Alasan, widget: list, required: false, field: { name: reason, label: Alasan } }
+          - { name: trade_off, label: Trade-off, widget: text, required: false }
+          - { name: next, label: Langkah berikutnya, widget: text, required: false }

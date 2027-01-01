@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test \"tests/*.test.mjs\"",
     "dev:server": "npx tsx api/index.ts",
     "dev": "npx concurrently \"npx tsx api/index.ts\" \"echo Frontend: open ai-career.html in browser\""
   },

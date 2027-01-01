@@ -1,0 +1,1150 @@
+[
+  {
+    "title": "ClipForge Vertical Clip Generator By Fiz",
+    "description": "AI-powered tool yang mengubah video panjang menjadi clip vertikal viral untuk TikTok, Reels, dan Shorts secara otomatis.",
+    "description_en": "AI-powered tool that converts long-form videos into viral vertical clips optimized for TikTok, Reels, and Shorts.",
+    "description_id": "Tool bertenaga AI yang mengubah video panjang menjadi clip vertikal viral untuk TikTok, Reels, dan Shorts secara otomatis.",
+    "category": "Web",
+    "status": "active",
+    "image": "/images/clipvideo.PNG",
+    "tags": [
+      "React",
+      "Tailwind CSS",
+      "AI Video API"
+    ],
+    "tech": [
+      "React",
+      "Tailwind CSS",
+      "AI Video API",
+      "Vercel"
+    ],
+    "features": [
+      "AI engagement identification untuk menemukan momen terbaik",
+      "Auto vertical formatting (9:16) untuk media sosial",
+      "Generasi clip otomatis 30-60 detik",
+      "Upload video dengan antarmuka sederhana",
+      "Optimalisasi untuk TikTok, Reels, dan Shorts",
+      "Preview dan download hasil clip"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "https://clip-video-by-fiz.vercel.app/",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "React UI",
+          "tech": "Frontend",
+          "icon": "fab fa-react"
+        },
+        {
+          "name": "Upload Engine",
+          "tech": "File Handler",
+          "icon": "fas fa-upload"
+        },
+        {
+          "name": "AI Processor",
+          "tech": "Video Analysis",
+          "icon": "fas fa-brain"
+        },
+        {
+          "name": "Clip Output",
+          "tech": "9:16 Vertical",
+          "icon": "fas fa-film"
+        }
+      ],
+      "data_flow": [
+        "User mengunggah video panjang ke platform",
+        "AI menganalisis konten untuk menemukan highlight",
+        "Engine memotong dan memformat ke rasio 9:16",
+        "Clip vertikal siap diunduh untuk media sosial"
+      ],
+      "why": [
+        "React untuk UI interaktif dan responsive",
+        "AI Video API untuk analisis konten otomatis"
+      ],
+      "trade_off": "Ketergantungan pada API eksternal untuk pemrosesan video",
+      "next": "Tambahkan subtitle otomatis dan overlay branding"
+    }
+  },
+  {
+    "title": "Portfolio Summary Muhammad Hafiz Fassya",
+    "description": "Website ringkasan portofolio 60 detik yang menampilkan keahlian di bidang Data Engineering, AI/ML, dan Web Systems secara ringkas dan profesional.",
+    "description_en": "A 60-second portfolio summary website showcasing expertise in Data Engineering, AI/ML, and Web Systems.",
+    "category": "Web",
+    "status": "active",
+    "image": "/images/summary hafiz.PNG",
+    "tags": [
+      "React",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "tech": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    "features": [
+      "Ringkasan profil profesional dalam 60 detik",
+      "Highlight core focus areas (Data, ML, Web)",
+      "Personal branding yang kuat dan modern",
+      "Direct links ke Full Portfolio dan GitHub",
+      "Desain minimalis dan responsif",
+      "Animasi smooth dan interaktif"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "https://summary-portofolio.vercel.app/",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "React SPA",
+          "tech": "Frontend",
+          "icon": "fab fa-react"
+        },
+        {
+          "name": "Vite Build",
+          "tech": "Bundler",
+          "icon": "fas fa-bolt"
+        },
+        {
+          "name": "Tailwind",
+          "tech": "Styling",
+          "icon": "fas fa-palette"
+        },
+        {
+          "name": "Vercel",
+          "tech": "Hosting",
+          "icon": "fas fa-cloud"
+        }
+      ],
+      "data_flow": [
+        "Pengunjung mengakses summary portfolio",
+        "React merender ringkasan profil dengan animasi",
+        "Highlight area keahlian ditampilkan secara interaktif",
+        "CTA mengarahkan ke portofolio lengkap dan GitHub"
+      ],
+      "why": [
+        "React untuk komponen dinamis dan animasi yang smooth",
+        "Tailwind CSS untuk styling cepat dan konsisten"
+      ],
+      "trade_off": "Konten statis, perlu deployment ulang untuk update",
+      "next": "Implementasi CMS headless untuk konten dinamis"
+    }
+  },
+  {
+    "title": "Website Resmi Desa Srimahi",
+    "description": "Portal resmi Pemerintah Desa Srimahi yang transparan dan informatif, menyajikan profil desa, data statistik penduduk, layanan publik, dan transparansi anggaran.",
+    "title_en": "Official Srimahi Village Website",
+    "description_en": "Official Srimahi Village Government portal featuring village profile, population statistics, public services, and budget transparency.",
+    "category": "Web",
+    "status": "active",
+    "image": "/images/srimahi.PNG",
+    "tags": [
+      "React",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "tech": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    "features": [
+      "Profil desa lengkap dengan data statistik penduduk",
+      "Informasi pemerintahan desa dan struktur organisasi",
+      "Layanan publik dengan akses mudah",
+      "Transparansi anggaran desa (APBDes)",
+      "Berita dan agenda kegiatan desa",
+      "Responsive design untuk semua perangkat"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "https://website-desa-srimahi.vercel.app/",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "React SPA",
+          "tech": "Frontend",
+          "icon": "fab fa-react"
+        },
+        {
+          "name": "Vite Build",
+          "tech": "Bundler",
+          "icon": "fas fa-bolt"
+        },
+        {
+          "name": "Tailwind",
+          "tech": "Styling",
+          "icon": "fas fa-palette"
+        },
+        {
+          "name": "Vercel",
+          "tech": "Hosting",
+          "icon": "fas fa-cloud"
+        }
+      ],
+      "data_flow": [
+        "User mengakses portal desa via browser",
+        "React SPA merender halaman profil dan data desa",
+        "Tailwind CSS menangani layout responsif",
+        "Vercel mendistribusikan aset secara optimal via edge network"
+      ],
+      "why": [
+        "React + Vite untuk performa build dan development yang cepat",
+        "Tailwind CSS untuk desain responsif yang konsisten dan modern"
+      ],
+      "trade_off": "Data statis, perlu update manual untuk informasi terbaru",
+      "next": "Integrasi API backend untuk data desa real-time"
+    }
+  },
+  {
+    "title": "Ramadhan Planner",
+    "description": "A Ramadan productivity web app with planner, Qur’an reading, khatam tracker, and donation features in a calm dark UI.",
+    "description_id": "Aplikasi produktivitas Ramadan dengan fitur planner, tadarus Al-Qur'an, pelacak khatam, dan donasi dalam UI gelap yang tenang.",
+    "category": "Web",
+    "status": "active",
+    "image": "/images/ramadhanplan.JPG",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vercel"
+    ],
+    "features": [
+      "Ramadhan homepage with daily motivation & quotes",
+      "Interactive daily ibadah checklist & planner",
+      "Integrated Qur’an reading section with easy navigation",
+      "Dynamic Khatam tracker (target vs completed)",
+      "Simplified donation section interface",
+      "User settings for theme and layout preferences",
+      "Fully responsive mobile-first architecture",
+      "High-performance UI with smooth transitions"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "https://ramadhan-plan.vercel.app/",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Fixed Sidebar",
+          "tech": "Navigation",
+          "icon": "fas fa-bars"
+        },
+        {
+          "name": "Core Modules",
+          "tech": "Planner/Quran",
+          "icon": "fas fa-th-large"
+        },
+        {
+          "name": "Local Engine",
+          "tech": "Storage/State",
+          "icon": "fas fa-database"
+        },
+        {
+          "name": "Vercel Edge",
+          "tech": "Deployment",
+          "icon": "fas fa-cloud"
+        }
+      ],
+      "data_flow": [
+        "Users interact with various feature modules (Planner, Quran, etc.)",
+        "Checklist and progress data persist in localStorage",
+        "State management synchronizes updates across UI components",
+        "Vercel handles optimized asset delivery and hosting",
+        "Mobile-first layout ensures consistency across all devices"
+      ],
+      "why": [
+        "Vanilla tech stack for zero-dependency performance",
+        "Vercel chosen for seamless CI/CD and edge performance"
+      ],
+      "trade_off": "Manual state management vs reactive frameworks",
+      "next": "Implement server-side sync for multi-device support"
+    }
+  },
+  {
+    "title": "AUREV Store (Clothing E-Commerce Landing + Catalog)",
+    "description": "Modern clothing store website concept with curated product catalog, lookbook, and TikTok-style brand storytelling.",
+    "title_id": "AUREV Store (Produk Katalog & Landing Page)",
+    "description_id": "Konsep website toko pakaian modern dengan katalog produk, lookbook, dan brand storytelling gaya TikTok.",
+    "category": "Web",
+    "status": "active",
+    "image": "/images/aurev.JPG",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "features": [
+      "Responsive layout (desktop/mobile)",
+      "Home hero + brand identity section",
+      "Product catalog grid with preview",
+      "Lookbook / Gallery showcase",
+      "TikTok / Social brand storytelling CTA",
+      "Contact & Newsletter integration",
+      "Premium hover effects & micro-interactions"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "https://aurev-store.vercel.app/",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Navbar",
+          "tech": "Structure",
+          "icon": "fas fa-bars"
+        },
+        {
+          "name": "Hero Section",
+          "tech": "Identity",
+          "icon": "fas fa-star"
+        },
+        {
+          "name": "Product Grid",
+          "tech": "Catalog",
+          "icon": "fas fa-tshirt"
+        },
+        {
+          "name": "Footer",
+          "tech": "Info",
+          "icon": "fas fa-shoe-prints"
+        }
+      ],
+      "data_flow": [
+        "User lands on brand identity hero section",
+        "Product catalog displays items via grid component",
+        "Gallery section handles brand lookbook imagery",
+        "CTA components bridge user to social platforms",
+        "Contact logic handles user engagement"
+      ],
+      "why": [
+        "Vanilla JS for high-speed interaction overhead",
+        "CSS Flex/Grid for responsive layout without heavy frameworks"
+      ],
+      "trade_off": "Static catalog requires manual updates",
+      "next": "Integrate dynamic product API"
+    }
+  },
+  {
+    "title": "Personal Portfolio Analytics Dashboard",
+    "description": "Real-time analytics dashboard to track portfolio engagement and project activity with dynamic data visualization.",
+    "title_id": "Dasbor Analitik Portofolio Pribadi",
+    "description_id": "Dasbor analitik real-time untuk melacak keterlibatan portofolio dan aktivitas proyek dengan visualisasi data dinamis.",
+    "category": "Web",
+    "status": "active",
+    "image": "/images/dashboardtraffic.JPG",
+    "tags": [
+      "JavaScript",
+      "Tailwind",
+      "Node.js"
+    ],
+    "tech": [
+      "JavaScript",
+      "Tailwind CSS",
+      "Node.js"
+    ],
+    "features": [
+      "Real-time visitor tracking",
+      "Interactive charts & data visualization",
+      "Project engagement metrics"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "https://dashboard-portofolio-ten.vercel.app/dashboard",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "React Client",
+          "tech": "Frontend",
+          "icon": "fab fa-react"
+        },
+        {
+          "name": "Next.js API",
+          "tech": "Serverless",
+          "icon": "fas fa-server"
+        },
+        {
+          "name": "Database",
+          "tech": "Vercel KV/Postgres",
+          "icon": "fas fa-database"
+        }
+      ],
+      "data_flow": [
+        "Visitor views portfolio project",
+        "Frontend sends beacon event",
+        "Serverless function aggregates stats",
+        "Dashboard fetches live metrics via SWR"
+      ],
+      "why": [
+        "Next.js for unified frontend/backend",
+        "Vercel for zero-config deployment"
+      ],
+      "trade_off": "Cold starts on serverless functions",
+      "next": "Add specialized analytics for user journey"
+    }
+  },
+  {
+    "title": "Student CRUD App (Flutter)",
+    "description": "Flutter application for managing student data with clean interface and end-to-end CRUD operations.",
+    "title_id": "Aplikasi CRUD Siswa (Flutter)",
+    "description_id": "Aplikasi Flutter untuk mengelola data siswa dengan antarmuka bersih dan operasi CRUD menyeluruh.",
+    "category": "Web",
+    "status": "archived",
+    "image": "/images/Web and Aplikasi CRUD Sederhana.jpeg",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "Firebase"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Provider"
+    ],
+    "features": [
+      "Complete CRUD operations",
+      "Search and filter functionality",
+      "Data export to CSV"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "simulator": "crud",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Flutter App",
+          "tech": "UI",
+          "icon": "fas fa-mobile-alt"
+        },
+        {
+          "name": "Controller",
+          "tech": "Logic",
+          "icon": "fas fa-cog"
+        },
+        {
+          "name": "Firebase",
+          "tech": "Firestore",
+          "icon": "fas fa-fire"
+        }
+      ],
+      "data_flow": [
+        "User submits student form",
+        "Controller validates input",
+        "Data sent to Firestore collection",
+        "StreamBuilder updates UI automatically"
+      ],
+      "why": [
+        "Real-time updates via Firestore Streams",
+        "Simple MVC separation"
+      ],
+      "trade_off": "Tightly coupled to Firebase SDK",
+      "next": "Refactor to Clean Architecture"
+    }
+  },
+  {
+    "title": "Tomato Leaf Classification Web",
+    "description": "Web application for tomato leaf classification with upload → prediction → results flow.",
+    "title_id": "Web Klasifikasi Daun Tomat",
+    "description_id": "Aplikasi web untuk klasifikasi daun tomat dengan alur unggah → prediksi → hasil.",
+    "category": "Web",
+    "status": "maintained",
+    "image": "/images/WEB.jpeg",
+    "tags": [
+      "HTML",
+      "Tailwind",
+      "JavaScript"
+    ],
+    "tech": [
+      "HTML",
+      "Tailwind CSS",
+      "JavaScript",
+      "TensorFlow.js"
+    ],
+    "features": [
+      "Drag-and-drop image upload",
+      "Instant prediction results",
+      "Disease information and treatment recommendations"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Browser",
+          "tech": "HTML/Tailwind",
+          "icon": "fab fa-chrome"
+        },
+        {
+          "name": "TensorFlow.js",
+          "tech": "In-browser AI",
+          "icon": "fas fa-brain"
+        },
+        {
+          "name": "DOM",
+          "tech": "Updates",
+          "icon": "fas fa-code"
+        }
+      ],
+      "data_flow": [
+        "User drops image in browser",
+        "TensorFlow.js processes image in client RAM",
+        "Prediction generated without server upload",
+        "DOM updated with results"
+      ],
+      "why": [
+        "Privacy-first (image never leaves device)",
+        "Zero server cost for inference"
+      ],
+      "trade_off": "Performance depends on user device hardware",
+      "next": "Support more disease types"
+    }
+  },
+  {
+    "title": "UMKM Management App",
+    "description": "Mobile application to help small business owners manage basic data and operational workflows efficiently.",
+    "title_id": "Aplikasi Manajemen UMKM",
+    "description_id": "Aplikasi mobile untuk membantu pemilik usaha kecil mengelola data dasar dan alur kerja operasional secara efisien.",
+    "category": "Mobile",
+    "status": "active",
+    "image": "/images/UMKM1.png",
+    "tags": [
+      "Flutter",
+      "Dart"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "SQLite"
+    ],
+    "features": [
+      "Inventory management system",
+      "Customer relationship tracking",
+      "Sales analytics dashboard"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "simulator": "umkm",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Flutter UI",
+          "tech": "Client",
+          "icon": "fas fa-mobile-alt"
+        },
+        {
+          "name": "Provider",
+          "tech": "State Mgmt",
+          "icon": "fas fa-code-branch"
+        },
+        {
+          "name": "Firebase",
+          "tech": "Backend/DB",
+          "icon": "fas fa-cloud"
+        }
+      ],
+      "data_flow": [
+        "Merchant inputs product stock",
+        "Provider updates local app state",
+        "Data synced to Firestore in background",
+        "Orders update inventory naturally"
+      ],
+      "why": [
+        "Flutter for rapid UI development",
+        "Firebase for scalable backend without maintenance"
+      ],
+      "trade_off": "No complex relational queries in NoSQL",
+      "next": "Add offline-first architecture with local DB sync"
+    }
+  },
+  {
+    "title": "Tomato Leaf Classification (Transfer Learning)",
+    "description": "Mobile app for tomato disease classification using transfer learning, optimized for mobile deployment.",
+    "title_id": "Klasifikasi Daun Tomat (Transfer Learning)",
+    "description_id": "Aplikasi mobile untuk klasifikasi penyakit tomat menggunakan transfer learning, dioptimalkan untuk deployment mobile.",
+    "category": "ML",
+    "status": "maintained",
+    "image": "/images/aplikasidaun2.png",
+    "tags": [
+      "TensorFlow",
+      "MobileNetV2"
+    ],
+    "tech": [
+      "TensorFlow",
+      "MobileNetV2",
+      "Keras",
+      "Flutter"
+    ],
+    "features": [
+      "Real-time disease detection via camera",
+      "Transfer learning with MobileNetV2 for accuracy",
+      "Offline-capable model for field use"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Flutter App",
+          "tech": "UI/Camera",
+          "icon": "fas fa-mobile-alt"
+        },
+        {
+          "name": "TFLite Model",
+          "tech": "On-device AI",
+          "icon": "fas fa-microchip"
+        },
+        {
+          "name": "SQLite",
+          "tech": "Local History",
+          "icon": "fas fa-database"
+        }
+      ],
+      "data_flow": [
+        "User captures tomato leaf image",
+        "Image resized and normalized locally",
+        "Passed to MobileNetV2 (TFLite) for inference",
+        "Prediction result displayed immediately",
+        "Result saved to SQLite history"
+      ],
+      "why": [
+        "On-device inference for offline capability",
+        "MobileNetV2 balanced speed and accuracy"
+      ],
+      "trade_off": "Model size impacts app download size",
+      "next": "Add cloud sync for expert validation"
+    }
+  },
+  {
+    "title": "AI Insights Dashboard",
+    "description": "AI-powered GitHub activity analysis dashboard that generates automated summaries, highlights, and technical insights based on commit activity and coding patterns.",
+    "title_en": "AI Advisor — Insights Dashboard",
+    "description_en": "AI-powered analytics system integrated into the portfolio that transforms coding activity into professional highlights.",
+    "title_id": "AI Advisor — Dasbor Analitik",
+    "description_id": "Sistem analisis bertenaga AI yang terintegrasi ke portofolio untuk mengubah aktivitas coding menjadi sorotan profesional.",
+    "category": "AI",
+    "status": "active",
+    "image": "/images/AIinsight.JPG",
+    "tags": [
+      "JavaScript",
+      "Serverless API",
+      "LLM Integration",
+      "GitHub API"
+    ],
+    "tech": [
+      "Google Gemini API",
+      "Node.js Serverless",
+      "GitHub REST API",
+      "Cyberpunk UI",
+      "JSON-LD"
+    ],
+    "features": [
+      "Activity Synthesis via Gemini 1.5 Pro/Flash",
+      "Automated Technical Contribution Analysis",
+      "Topic Clustering (Frontend, DevOps, AI)",
+      "Dynamic Cyberpunk Analytics Dashboard",
+      "Time-Series Filtering (7-Day & 30-Day Windows)"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "ai-career.html",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "GitHub SDK",
+          "tech": "Data Ingestion",
+          "icon": "fab fa-github"
+        },
+        {
+          "name": "Edge Worker",
+          "tech": "Node.js / API",
+          "icon": "fas fa-microchip"
+        },
+        {
+          "name": "Gemini 1.5",
+          "tech": "Cognitive Engine",
+          "icon": "fas fa-brain"
+        },
+        {
+          "name": "Cyberpunk UI",
+          "tech": "Analytics Hub",
+          "icon": "fas fa-rocket"
+        }
+      ],
+      "data_flow": [
+        "Results rendered with specialized cyberpunk-theme controls"
+      ],
+      "why": [
+        "Gemini 1.5 Pro for long-context analysis of developer history",
+        "Cyberpunk UI for high-visibility dashboard aesthetics"
+      ],
+      "trade_off": "Real-time API latency vs data synthesis depth",
+      "next": "Add multi-platform activity sync (GitLab/Bitbucket)"
+    }
+  },
+  {
+    "title": "Aplikasi Mobile Notebook Berbasis AI",
+    "description": "Note-taking app with AI features to summarize ideas, organize notes, and boost productivity.",
+    "description_id": "Aplikasi pencatat dengan fitur AI untuk merangkum ide, mengatur catatan, dan meningkatkan produktivitas.",
+    "category": "AI",
+    "status": "active",
+    "image": "/images/notebook1.png",
+    "tags": [
+      "JavaScript",
+      "AI",
+      "Mobile"
+    ],
+    "tech": [
+      "React Native",
+      "TypeScript",
+      "Node.js",
+      "OpenAI SDK",
+      "Firebase Firestore"
+    ],
+    "features": [
+      "Neural Text Summarization (OpenAI GPT-4o)",
+      "Context-Aware Smart Categorization",
+      "Real-time Cloud Synchronization",
+      "Multi-modal Input (Voice & Text)",
+      "End-to-end Encrypted Note Storage"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "React Native",
+          "tech": "Mobile UI",
+          "icon": "fab fa-react"
+        },
+        {
+          "name": "API Gateway",
+          "tech": "Node.js",
+          "icon": "fas fa-door-open"
+        },
+        {
+          "name": "LLM Engine",
+          "tech": "GPT-4o-mini",
+          "icon": "fas fa-brain"
+        },
+        {
+          "name": "Cloud Store",
+          "tech": "Firebase DB",
+          "icon": "fas fa-cloud"
+        }
+      ],
+      "data_flow": [
+        "User captures voice/text via Mobile Interface",
+        "Payload securely transmitted to Node.js Middleware",
+        "Engine processes content via OpenAI Completion API",
+        "Structured JSON response stored in Firebase Firestore",
+        "Real-time listeners update UI across all active devices"
+      ],
+      "why": [
+        "React Native chosen for 95% code reuse across OS",
+        "Firebase provides instant real-time sync without sockets"
+      ],
+      "trade_off": "Token consumption management vs latency",
+      "next": "Implement local on-device LLM (LLama 3) for offline support"
+    }
+  },
+  {
+    "title": "Fraud Detection Mobile Banking (XGBoost)",
+    "description": "Machine learning model to detect fraudulent transactions with preprocessing pipeline and performance metrics evaluation.",
+    "title_id": "Deteksi Penipuan Mobile Banking (XGBoost)",
+    "description_id": "Model machine learning untuk mendeteksi transaksi curang dengan pipeline pra-pemrosesan dan evaluasi metrik performa.",
+    "category": "ML",
+    "status": "experimental",
+    "image": "/images/bank.JPG",
+    "tags": [
+      "Python",
+      "XGBoost",
+      "Pandas"
+    ],
+    "tech": [
+      "Python",
+      "XGBoost",
+      "Pandas",
+      "Scikit-learn",
+      "Matplotlib"
+    ],
+    "features": [
+      "Real-time fraud detection with 95% accuracy",
+      "Automated preprocessing pipeline for data cleaning",
+      "Performance metrics dashboard for model evaluation"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "simulator": "fraud",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Mobile App",
+          "tech": "Client",
+          "icon": "fas fa-mobile-alt"
+        },
+        {
+          "name": "Preprocessing",
+          "tech": "Python Pipeline",
+          "icon": "fas fa-cogs"
+        },
+        {
+          "name": "XGBoost Model",
+          "tech": "Inference",
+          "icon": "fas fa-brain"
+        },
+        {
+          "name": "Fraud Score",
+          "tech": "Output",
+          "icon": "fas fa-chart-line"
+        }
+      ],
+      "data_flow": [
+        "User initiates transaction via Mobile App",
+        "Transaction data sent to Python Preprocessing Pipeline",
+        "Cleaned features fed into XGBoost Model",
+        "Model returns Fraud Probability Score",
+        "App allows or blocks transaction based on threshold"
+      ],
+      "why": [
+        "chosen XGBoost for its high performance on structured data",
+        "Python used for rich data science ecosystem"
+      ],
+      "trade_off": "Latency slightly higher due to complex preprocessing",
+      "next": "Implement real-time streaming with Kafka"
+    }
+  },
+  {
+    "title": "Chronos: Time Series Forecasting",
+    "description": "Pretrained models for zero-shot probabilistic time series forecasting, leveraging language model architectures.",
+    "description_en": "A collection of pretrained models for zero-shot probabilistic time series forecasting, leveraging language model architectures to transform time series into tokens.",
+    "title_id": "Chronos: Peramalan Deret Waktu",
+    "description_id": "Kumpulan model terlatih untuk peramalan deret waktu probabilistik zero-shot, memanfaatkan arsitektur model bahasa untuk mengubah deret waktu menjadi token.",
+    "category": "ML",
+    "image": "/images/chronos1.PNG",
+    "tags": [
+      "Python",
+      "PyTorch",
+      "AI/ML"
+    ],
+    "tech": [
+      "Python",
+      "PyTorch",
+      "HuggingFace",
+      "Transformers"
+    ],
+    "features": [
+      "Zero-shot Probabilistic Forecasting",
+      "Language Model Architecture (T5)",
+      "Quantization of Time Series into Tokens",
+      "Probabilistic Quantile Forecasting",
+      "Advanced Multivariate Support"
+    ],
+    "screenshots": [
+      "/images/chronos1.PNG"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21/chronos-forecast",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Time Series",
+          "tech": "Input",
+          "icon": "fas fa-chart-line"
+        },
+        {
+          "name": "Quantization",
+          "tech": "Tokenization",
+          "icon": "fas fa-braille"
+        },
+        {
+          "name": "T5 Model",
+          "tech": "Transformers",
+          "icon": "fas fa-brain"
+        },
+        {
+          "name": "Quantiles",
+          "tech": "Output",
+          "icon": "fas fa-percentage"
+        }
+      ],
+      "data_flow": [
+        "Historical data normalization",
+        "Tokenization of values",
+        "Transformer-based prediction",
+        "De-quantization to values"
+      ],
+      "why": [
+        "State-of-the-art transformer architecture",
+        "Zero-shot capabilities"
+      ],
+      "trade_off": "Higher inference latency",
+      "next": "Optimized ONNX export"
+    }
+  },
+  {
+    "title": "Diamond Analytics Hub",
+    "description": "Real-time automation from Raw Ingestion to Analytical Warehouse. Includes pipeline health monitoring, audit trail, trend insights, and forecasting alerts.",
+    "description_id": "Otomasi real-time dari Raw Ingestion ke Analytical Warehouse. Mencakup pemantauan kesehatan pipeline, jejak audit, wawasan tren, dan peringatan prakiraan.",
+    "category": "ML",
+    "status": "active",
+    "image": "/assets/images/diamond-analytics-hub/cover.PNG",
+    "tags": [
+      "Python",
+      "Streamlit",
+      "SQL",
+      "ETL"
+    ],
+    "tech": [
+      "Python",
+      "Streamlit",
+      "SQL",
+      "Pandas",
+      "ETL",
+      "Data Warehouse"
+    ],
+    "features": [
+      "Real-time Data Ingestion & Automation",
+      "End-to-End ETL Pipeline",
+      "Pipeline Health & Monitoring Dashboard",
+      "Detailed Audit Trail & Run Logs",
+      "Intelligent Trend Insights & Forecasting Alerts"
+    ],
+    "screenshots": [
+      "/assets/images/diamond-analytics-hub/dashboard1.PNG",
+      "/assets/images/diamond-analytics-hub/dashboard2.PNG",
+      "/assets/images/diamond-analytics-hub/dashboard3.PNG",
+      "/assets/images/diamond-analytics-hub/system-health.PNG"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "https://hafiz-data-engine-n7jwztnazaaledhqnudnx.streamlit.app",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Raw Ingestion",
+          "tech": "Python/API",
+          "icon": "fas fa-download"
+        },
+        {
+          "name": "Transformation Layer",
+          "tech": "Pandas/SQL",
+          "icon": "fas fa-cogs"
+        },
+        {
+          "name": "Analytical Warehouse",
+          "tech": "PostgreSQL",
+          "icon": "fas fa-database"
+        },
+        {
+          "name": "Analytics Hub",
+          "tech": "Streamlit",
+          "icon": "fas fa-chart-line"
+        }
+      ],
+      "data_flow": [
+        "Raw data ingested from various sources via Python scripts",
+        "Data cleaned, normalized, and transformed in the ETL layer",
+        "Processed data stored in the Analytical Data Warehouse",
+        "Streamlit dashboard fetches data for real-time visualization"
+      ],
+      "why": [
+        "Python for versatile data processing and automation",
+        "Streamlit for rapid development of interactive data apps",
+        "SQL for robust data management and querying"
+      ],
+      "trade_off": "Streamlit may face performance bottlenecks with extremely large datasets without optimization",
+      "next": "Implement advanced forecasting models and multi-source cloud integration"
+    }
+  },
+  {
+    "title": "Catatan Kuliah Digital",
+    "description": "Aplikasi pencatatan berbasis web dengan sinkronisasi cloud real-time untuk produktivitas mahasiswa.",
+    "detail": "Catatan Kuliah Digital adalah aplikasi pencatatan berbasis web yang dirancang untuk membantu mahasiswa mengorganisir materi kuliah secara efisien dengan fokus pada kemudahan akses dan produktivitas.",
+    "category": "Web",
+    "image": "/images/catatan kuliah.PNG",
+    "tags": [
+      "HTML5",
+      "Firebase",
+      "JavaScript"
+    ],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Firebase Firestore",
+      "Firebase Auth"
+    ],
+    "features": [
+      "Sinkronisasi cloud 24/7 real-time",
+      "Pengelompokan per mata kuliah",
+      "Sistem login (Google & Email)",
+      "Manajemen deadline tugas",
+      "Dukungan Dark Mode"
+    ],
+    "screenshots": [
+      "/images/catatan kuliah.PNG"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "UI",
+          "tech": "Native JS/HTML5",
+          "icon": "fab fa-js-square"
+        },
+        {
+          "name": "Storage",
+          "tech": "Firestore",
+          "icon": "fas fa-cloud-upload-alt"
+        },
+        {
+          "name": "Auth",
+          "tech": "Firebase Auth",
+          "icon": "fas fa-user-lock"
+        }
+      ],
+      "data_flow": [
+        "User authenticates via Firebase Auth",
+        "Notes created/edited in the browser",
+        "Data synced instantly to Firestore cloud database",
+        "Real-time listeners update UI on all connected devices"
+      ],
+      "why": [
+        "Native JS for lightweight performance",
+        "Firebase for easy real-time synchronization",
+        "CSS Variables for robust theme switching (Dark Mode)"
+      ],
+      "trade_off": "Native JS requires manually managing DOM states vs React",
+      "next": "Mobile-first PWA implementation for offline note taking"
+    }
+  },
+  {
+    "title": "Data Engineer Study Planner",
+    "description": "Platform pembelajaran terstruktur untuk menguasai roadmap Data Engineering dari dasar hingga mahir.",
+    "detail": "Data Engineer Study Planner adalah platform pembelajaran terstruktur yang dirancang khusus untuk membantu calon Data Engineer menguasai roadmap teknis dari level dasar hingga tingkat lanjut.",
+    "category": "Web",
+    "image": "/images/data engineer study planner.PNG",
+    "tags": [
+      "Next.js",
+      "React",
+      "Tailwind CSS"
+    ],
+    "tech": [
+      "Next.js 15+",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Framer Motion",
+      "Recharts"
+    ],
+    "features": [
+      "Structured Roadmap: Python, SQL, Cloud, dbt, Airflow, Spark, Kafka",
+      "Gamified Dashboard with rank system",
+      "Interactive Analytics for weekly study stats",
+      "Curated Resources and external links",
+      "Adaptive Expertise Tracking skill radar"
+    ],
+    "screenshots": [
+      "/images/data engineer study planner.PNG"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Core",
+          "tech": "Next.js 15/React 19",
+          "icon": "fab fa-react"
+        },
+        {
+          "name": "Styling",
+          "tech": "Tailwind CSS 4",
+          "icon": "fas fa-paint-brush"
+        },
+        {
+          "name": "Visualization",
+          "tech": "Recharts",
+          "icon": "fas fa-chart-pie"
+        },
+        {
+          "name": "Persistence",
+          "tech": "localStorage",
+          "icon": "fas fa-save"
+        }
+      ],
+      "data_flow": [
+        "User navigates through structured roadmap modules",
+        "Progress tracked instantly via localStorage (No backend needed)",
+        "Learning analytics updated in real-time on dashboard",
+        "Gamification engine calculates rank based on completed nodes"
+      ],
+      "why": [
+        "Next.js App Router for modern SPA experience",
+        "Framer Motion for smooth gamified transitions",
+        "localStorage for zero-latency progress tracking"
+      ],
+      "trade_off": "localStorage limits multi-device sync without cloud integration",
+      "next": "Add Firebase Auth for cross-platform progress synchronization"
+    }
+  },
+  {
+    "title": "MedCare Insight",
+    "description": "Platform skrining kesehatan berbasis AI untuk deteksi dini risiko penyakit GERD menggunakan ML.",
+    "detail": "MedCare Insight adalah platform skrining kesehatan berbasis AI yang dirancang untuk mendeteksi dini risiko penyakit GERD. Website ini membantu pengguna melakukan deteksi mandiri berdasarkan gejala klinis dan kebiasaan gaya hidup melalui pengolahan data medis yang cerdas dan intuitif.",
+    "category": "ML",
+    "image": "/images/gerd clasification.PNG",
+    "tags": [
+      "FastAPI",
+      "Scikit-learn",
+      "Next.js"
+    ],
+    "tech": [
+      "Next.js 14",
+      "TypeScript",
+      "Tailwind CSS",
+      "FastAPI",
+      "Scikit-learn",
+      "Recharts"
+    ],
+    "features": [
+      "Interactive Screening Form validated with Zod",
+      "AI-Powered Risk Analysis (SVC Model)",
+      "Risk Factor Visualization with Recharts",
+      "Educational Dashboard with model metrics"
+    ],
+    "screenshots": [
+      "/images/gerd clasification.PNG"
+    ],
+    "github": "https://github.com/MuhammadHafizFassya21",
+    "demo": "https://gerd-svc.vercel.app/",
+    "architecture": {
+      "diagram": [
+        {
+          "name": "Frontend",
+          "tech": "Next.js 14",
+          "icon": "fab fa-react"
+        },
+        {
+          "name": "API Layer",
+          "tech": "FastAPI",
+          "icon": "fas fa-server"
+        },
+        {
+          "name": "ML Engine",
+          "tech": "SVC Model",
+          "icon": "fas fa-brain"
+        }
+      ],
+      "data_flow": [
+        "User fills screening form with physical symptoms",
+        "Data validated via Zod and sent to FastAPI backend",
+        "ML model processes features and returns risk level",
+        "Results visualized with Recharts on dashboard"
+      ],
+      "why": [
+        "Next.js for interactive and SEO-friendly frontend",
+        "FastAPI for high-performance Python backend",
+        "SVC model for high accuracy clinical classification"
+      ],
+      "trade_off": "Standalone API requires separate hosting or serverless configuration",
+      "next": "Expand dataset to include more gastrointestinal conditions"
+    }
+  }
+]

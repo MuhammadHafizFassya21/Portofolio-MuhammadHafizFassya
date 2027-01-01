@@ -249,12 +249,13 @@ if (certModal) {
     document.body.style.overflow = '';
   };
 
-  document.querySelectorAll('[data-cert-modal]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const title = btn.getAttribute('data-cert-title') || 'Certificate';
-      const img = btn.getAttribute('data-cert-img') || '';
-      openModal(title, img);
-    });
+  // Delegated: cards are added after this script runs.
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cert-modal]');
+    if (!btn) return;
+    const title = btn.getAttribute('data-cert-title') || 'Certificate';
+    const img = btn.getAttribute('data-cert-img') || '';
+    openModal(title, img);
   });
 
   [modalClose, modalBackdrop].forEach(el => el?.addEventListener('click', closeModal));
@@ -327,7 +328,6 @@ if (fadeItems.length) {
 
 // ===== Projects Filter (New Tailwind Design) =====
 const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
 
 if (filterBtns.length > 0) {
   filterBtns.forEach(btn => {
@@ -348,7 +348,7 @@ if (filterBtns.length > 0) {
       btn.setAttribute('aria-pressed', 'true');
 
       // Filter projects
-      projectCards.forEach(card => {
+      document.querySelectorAll('.project-card').forEach(card => {
         if (filter === 'all' || card.dataset.category === filter) {
           card.classList.remove('project-hidden');
           setTimeout(() => {
@@ -366,671 +366,12 @@ if (filterBtns.length > 0) {
 }
 
 // ===== Project Modal =====
-const projectData = {
-  'medcare-insight': {
-    title: 'MedCare Insight',
-    description: 'MedCare Insight adalah platform skrining kesehatan berbasis AI yang dirancang untuk mendeteksi dini risiko penyakit GERD. Website ini membantu pengguna melakukan deteksi mandiri berdasarkan gejala klinis dan kebiasaan gaya hidup melalui pengolahan data medis yang cerdas dan intuitif.',
-    features: [
-      'Interactive Screening Form validated with Zod',
-      'AI-Powered Risk Analysis (SVC Model)',
-      'Risk Factor Visualization with Recharts',
-      'Educational Dashboard with model metrics'
-    ],
-    tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Scikit-learn', 'Recharts'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'https://gerd-svc.vercel.app/',
-    isLiveDemo: true,
-    screenshots: ['images/gerd clasification.PNG'],
-    architecture: {
-      diagram: [
-        { name: 'Frontend', icon: 'fab fa-react', tech: 'Next.js 14' },
-        { name: 'API Layer', icon: 'fas fa-server', tech: 'FastAPI' },
-        { name: 'ML Engine', icon: 'fas fa-brain', tech: 'SVC Model' }
-      ],
-      dataFlow: [
-        'User fills screening form with physical symptoms',
-        'Data validated via Zod and sent to FastAPI backend',
-        'ML model processes features and returns risk level',
-        'Results visualized with Recharts on dashboard'
-      ],
-      techDecisions: {
-        why: [
-          'Next.js for interactive and SEO-friendly frontend',
-          'FastAPI for high-performance Python backend',
-          'SVC model for high accuracy clinical classification'
-        ],
-        tradeOff: 'Standalone API requires separate hosting or serverless configuration',
-        next: 'Expand dataset to include more gastrointestinal conditions'
-      }
-    }
-  },
-  'data-engineer-planner': {
-    title: 'Data Engineer Study Planner',
-    description: 'Data Engineer Study Planner adalah platform pembelajaran terstruktur yang dirancang khusus untuk membantu calon Data Engineer menguasai roadmap teknis dari level dasar hingga tingkat lanjut.',
-    features: [
-      'Structured Roadmap: Python, SQL, Cloud, dbt, Airflow, Spark, Kafka',
-      'Gamified Dashboard with rank system',
-      'Interactive Analytics for weekly study stats',
-      'Curated Resources and external links',
-      'Adaptive Expertise Tracking skill radar'
-    ],
-    tech: ['Next.js 15+', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Framer Motion', 'Recharts'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    screenshots: ['images/data engineer study planner.PNG'],
-    architecture: {
-      diagram: [
-        { name: 'Core', icon: 'fab fa-react', tech: 'Next.js 15/React 19' },
-        { name: 'Styling', icon: 'fas fa-paint-brush', tech: 'Tailwind CSS 4' },
-        { name: 'Visualization', icon: 'fas fa-chart-pie', tech: 'Recharts' },
-        { name: 'Persistence', icon: 'fas fa-save', tech: 'localStorage' }
-      ],
-      dataFlow: [
-        'User navigates through structured roadmap modules',
-        'Progress tracked instantly via localStorage (No backend needed)',
-        'Learning analytics updated in real-time on dashboard',
-        'Gamification engine calculates rank based on completed nodes'
-      ],
-      techDecisions: {
-        why: [
-          'Next.js App Router for modern SPA experience',
-          'Framer Motion for smooth gamified transitions',
-          'localStorage for zero-latency progress tracking'
-        ],
-        tradeOff: 'localStorage limits multi-device sync without cloud integration',
-        next: 'Add Firebase Auth for cross-platform progress synchronization'
-      }
-    }
-  },
-  'catatan-kuliah': {
-    title: 'Catatan Kuliah Digital',
-    description: 'Catatan Kuliah Digital adalah aplikasi pencatatan berbasis web yang dirancang untuk membantu mahasiswa mengorganisir materi kuliah secara efisien dengan fokus pada kemudahan akses dan produktivitas.',
-    features: [
-      'Sinkronisasi cloud 24/7 real-time',
-      'Pengelompokan per mata kuliah',
-      'Sistem login (Google & Email)',
-      'Manajemen deadline tugas',
-      'Dukungan Dark Mode'
-    ],
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Firebase Firestore', 'Firebase Auth'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    screenshots: ['images/catatan kuliah.PNG'],
-    architecture: {
-      diagram: [
-        { name: 'UI', icon: 'fab fa-js-square', tech: 'Native JS/HTML5' },
-        { name: 'Storage', icon: 'fas fa-cloud-upload-alt', tech: 'Firestore' },
-        { name: 'Auth', icon: 'fas fa-user-lock', tech: 'Firebase Auth' }
-      ],
-      dataFlow: [
-        'User authenticates via Firebase Auth',
-        'Notes created/edited in the browser',
-        'Data synced instantly to Firestore cloud database',
-        'Real-time listeners update UI on all connected devices'
-      ],
-      techDecisions: {
-        why: [
-          'Native JS for lightweight performance',
-          'Firebase for easy real-time synchronization',
-          'CSS Variables for robust theme switching (Dark Mode)'
-        ],
-        tradeOff: 'Native JS requires manually managing DOM states vs React',
-        next: 'Mobile-first PWA implementation for offline note taking'
-      }
-    }
-  },
-  'diamond-analytics-hub': {
-    title: 'Diamond Analytics Hub',
-    description: 'Real-time automation from Raw Ingestion to Analytical Warehouse. Includes pipeline health monitoring, audit trail, trend insights, and forecasting alerts.',
-    features: [
-      'Real-time Data Ingestion & Automation',
-      'End-to-End ETL Pipeline',
-      'Pipeline Health & Monitoring Dashboard',
-      'Detailed Audit Trail & Run Logs',
-      'Intelligent Trend Insights & Forecasting Alerts'
-    ],
-    tech: ['Python', 'Streamlit', 'SQL', 'Pandas', 'ETL', 'Data Warehouse'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'https://hafiz-data-engine-n7jwztnazaaledhqnudnx.streamlit.app',
-    isLiveDemo: true,
-    screenshots: [
-      'assets/images/diamond-analytics-hub/dashboard1.PNG',
-      'assets/images/diamond-analytics-hub/dashboard2.PNG',
-      'assets/images/diamond-analytics-hub/dashboard3.PNG',
-      'assets/images/diamond-analytics-hub/system-health.PNG'
-    ],
-    architecture: {
-      diagram: [
-        { name: 'Raw Ingestion', icon: 'fas fa-download', tech: 'Python/API' },
-        { name: 'Transformation Layer', icon: 'fas fa-cogs', tech: 'Pandas/SQL' },
-        { name: 'Analytical Warehouse', icon: 'fas fa-database', tech: 'PostgreSQL' },
-        { name: 'Analytics Hub', icon: 'fas fa-chart-line', tech: 'Streamlit' }
-      ],
-      dataFlow: [
-        'Raw data ingested from various sources via Python scripts',
-        'Data cleaned, normalized, and transformed in the ETL layer',
-        'Processed data stored in the Analytical Data Warehouse',
-        'Streamlit dashboard fetches data for real-time visualization'
-      ],
-      techDecisions: {
-        why: [
-          'Python for versatile data processing and automation',
-          'Streamlit for rapid development of interactive data apps',
-          'SQL for robust data management and querying'
-        ],
-        tradeOff: 'Streamlit may face performance bottlenecks with extremely large datasets without optimization',
-        next: 'Implement advanced forecasting models and multi-source cloud integration'
-      }
-    }
-  },
-  'chronos-forecast': {
-    title: 'Chronos: Time Series Forecasting',
-    description: 'A collection of pretrained models for zero-shot probabilistic time series forecasting, leveraging language model architectures to transform time series into tokens.',
-    features: [
-      'Zero-shot Probabilistic Forecasting',
-      'Language Model Architecture (T5)',
-      'Quantization of Time Series into Tokens',
-      'Probabilistic Quantile Forecasting',
-      'Advanced Multivariate Support'
-    ],
-    tech: ['Python', 'PyTorch', 'HuggingFace', 'Transformers'],
-    github: 'https://github.com/MuhammadHafizFassya21/chronos-forecast',
-    demo: null,
-    isSimulator: false,
-    screenshots: ['images/chronos1.PNG'],
-    architecture: {
-      diagram: [
-        { name: 'Time Series', icon: 'fas fa-chart-line', tech: 'Input' },
-        { name: 'Quantization', icon: 'fas fa-braille', tech: 'Tokenization' },
-        { name: 'T5 Model', icon: 'fas fa-brain', tech: 'Transformers' },
-        { name: 'Quantiles', icon: 'fas fa-percentage', tech: 'Output' }
-      ],
-      dataFlow: [
-        'Historical data normalization',
-        'Tokenization of values',
-        'Transformer-based prediction',
-        'De-quantization to values'
-      ],
-      techDecisions: {
-        why: ['State-of-the-art transformer architecture', 'Zero-shot capabilities'],
-        tradeOff: 'Higher inference latency',
-        next: 'Optimized ONNX export'
-      }
-    }
-  },
-  'fraud-detection': {
-    title: 'Fraud Detection Mobile Banking (XGBoost)',
-    description: 'A comprehensive machine learning solution to detect fraudulent transactions in mobile banking systems using XGBoost algorithm with advanced preprocessing pipeline.',
-    features: [
-      'Real-time fraud detection with 95% accuracy',
-      'Automated preprocessing pipeline for data cleaning',
-      'Performance metrics dashboard for model evaluation'
-    ],
-    tech: ['Python', 'XGBoost', 'Pandas', 'Scikit-learn', 'Matplotlib'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: null,
-    isSimulator: true,
-    architecture: {
-      diagram: [
-        { name: 'Mobile App', icon: 'fas fa-mobile-alt', tech: 'Client' },
-        { name: 'Preprocessing', icon: 'fas fa-cogs', tech: 'Python Pipeline' },
-        { name: 'XGBoost Model', icon: 'fas fa-brain', tech: 'Inference' },
-        { name: 'Fraud Score', icon: 'fas fa-chart-line', tech: 'Output' }
-      ],
-      dataFlow: [
-        'User initiates transaction via Mobile App',
-        'Transaction data sent to Python Preprocessing Pipeline',
-        'Cleaned features fed into XGBoost Model',
-        'Model returns Fraud Probability Score',
-        'App allows or blocks transaction based on threshold'
-      ],
-      techDecisions: {
-        why: [
-          'chosen XGBoost for its high performance on structured data',
-          'Python used for rich data science ecosystem'
-        ],
-        tradeOff: 'Latency slightly higher due to complex preprocessing',
-        next: 'Implement real-time streaming with Kafka'
-      }
-    }
-  },
-  'ai-notebook': {
-    title: 'AI Smart Notebook',
-    description: 'An intelligent mobile productivity suite that utilizes Large Language Models (LLM) to transform raw meeting notes and ideas into structured summaries, actionable tasks, and organized categories.',
-    features: [
-      'Neural Text Summarization (OpenAI GPT-4o)',
-      'Context-Aware Smart Categorization',
-      'Real-time Cloud Synchronization',
-      'Multi-modal Input (Voice & Text)',
-      'End-to-end Encrypted Note Storage'
-    ],
-    tech: ['React Native', 'TypeScript', 'Node.js', 'OpenAI SDK', 'Firebase Firestore'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: null,
-    architecture: {
-      diagram: [
-        { name: 'React Native', icon: 'fab fa-react', tech: 'Mobile UI' },
-        { name: 'API Gateway', icon: 'fas fa-door-open', tech: 'Node.js' },
-        { name: 'LLM Engine', icon: 'fas fa-brain', tech: 'GPT-4o-mini' },
-        { name: 'Cloud Store', icon: 'fas fa-cloud', tech: 'Firebase DB' }
-      ],
-      dataFlow: [
-        'User captures voice/text via Mobile Interface',
-        'Payload securely transmitted to Node.js Middleware',
-        'Engine processes content via OpenAI Completion API',
-        'Structured JSON response stored in Firebase Firestore',
-        'Real-time listeners update UI across all active devices'
-      ],
-      techDecisions: {
-        why: [
-          'React Native chosen for 95% code reuse across OS',
-          'Firebase provides instant real-time sync without sockets'
-        ],
-        tradeOff: 'Token consumption management vs latency',
-        next: 'Implement local on-device LLM (LLama 3) for offline support'
-      }
-    }
-  },
-  'tomato-leaf': {
-    title: 'Tomato Leaf Classification (Transfer Learning)',
-    description: 'Mobile application for detecting tomato plant diseases using transfer learning with MobileNetV2, optimized for mobile deployment.',
-    features: [
-      'Real-time disease detection via camera',
-      'Transfer learning with MobileNetV2 for accuracy',
-      'Offline-capable model for field use'
-    ],
-    tech: ['TensorFlow', 'MobileNetV2', 'Keras', 'Flutter'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: null,
-    architecture: {
-      diagram: [
-        { name: 'Flutter App', icon: 'fas fa-mobile-alt', tech: 'UI/Camera' },
-        { name: 'TFLite Model', icon: 'fas fa-microchip', tech: 'On-device AI' },
-        { name: 'SQLite', icon: 'fas fa-database', tech: 'Local History' }
-      ],
-      dataFlow: [
-        'User captures tomato leaf image',
-        'Image resized and normalized locally',
-        'Passed to MobileNetV2 (TFLite) for inference',
-        'Prediction result displayed immediately',
-        'Result saved to SQLite history'
-      ],
-      techDecisions: {
-        why: [
-          'On-device inference for offline capability',
-          'MobileNetV2 balanced speed and accuracy'
-        ],
-        tradeOff: 'Model size impacts app download size',
-        next: 'Add cloud sync for expert validation'
-      }
-    }
-  },
-  'umkm-app': {
-    title: 'UMKM Management App',
-    description: 'Mobile application designed to help small business owners manage their operations, inventory, and customer data efficiently.',
-    features: [
-      'Inventory management system',
-      'Customer relationship tracking',
-      'Sales analytics dashboard'
-    ],
-    tech: ['Flutter', 'Dart', 'Firebase', 'SQLite'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: null,
-    isLiveDemo: true,
-    architecture: {
-      diagram: [
-        { name: 'Flutter UI', icon: 'fas fa-mobile-alt', tech: 'Client' },
-        { name: 'Provider', icon: 'fas fa-code-branch', tech: 'State Mgmt' },
-        { name: 'Firebase', icon: 'fas fa-cloud', tech: 'Backend/DB' }
-      ],
-      dataFlow: [
-        'Merchant inputs product stock',
-        'Provider updates local app state',
-        'Data synced to Firestore in background',
-        'Orders update inventory naturally'
-      ],
-      techDecisions: {
-        why: [
-          'Flutter for rapid UI development',
-          'Firebase for scalable backend without maintenance'
-        ],
-        tradeOff: 'No complex relational queries in NoSQL',
-        next: 'Add offline-first architecture with local DB sync'
-      }
-    }
-  },
-  'tomato-web': {
-    title: 'Tomato Leaf Classification Web',
-    description: 'Web-based application for tomato disease classification with an intuitive upload → prediction → results workflow.',
-    features: [
-      'Drag-and-drop image upload',
-      'Instant prediction results',
-      'Disease information and treatment recommendations'
-    ],
-    tech: ['HTML', 'Tailwind CSS', 'JavaScript', 'TensorFlow.js'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: null,
-    architecture: {
-      diagram: [
-        { name: 'Browser', icon: 'fab fa-chrome', tech: 'HTML/Tailwind' },
-        { name: 'TensorFlow.js', icon: 'fas fa-brain', tech: 'In-browser AI' },
-        { name: 'DOM', icon: 'fas fa-code', tech: 'Updates' }
-      ],
-      dataFlow: [
-        'User drops image in browser',
-        'TensorFlow.js processes image in client RAM',
-        'Prediction generated without server upload',
-        'DOM updated with results'
-      ],
-      techDecisions: {
-        why: [
-          'Privacy-first (image never leaves device)',
-          'Zero server cost for inference'
-        ],
-        tradeOff: 'Performance depends on user device hardware',
-        next: 'Support more disease types'
-      }
-    }
-  },
-  'crud-flutter': {
-    title: 'Student CRUD App (Flutter)',
-    description: 'A clean and simple Flutter application for managing student data with full CRUD (Create, Read, Update, Delete) operations.',
-    features: [
-      'Complete CRUD operations',
-      'Search and filter functionality',
-      'Data export to CSV'
-    ],
-    tech: ['Flutter', 'Dart', 'Firebase', 'Provider'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: null,
-    isCrudSimulator: true,
-    architecture: {
-      diagram: [
-        { name: 'Flutter App', icon: 'fas fa-mobile-alt', tech: 'UI' },
-        { name: 'Controller', icon: 'fas fa-cog', tech: 'Logic' },
-        { name: 'Firebase', icon: 'fas fa-fire', tech: 'Firestore' }
-      ],
-      dataFlow: [
-        'User submits student form',
-        'Controller validates input',
-        'Data sent to Firestore collection',
-        'StreamBuilder updates UI automatically'
-      ],
-      techDecisions: {
-        why: [
-          'Real-time updates via Firestore Streams',
-          'Simple MVC separation'
-        ],
-        tradeOff: 'Tightly coupled to Firebase SDK',
-        next: 'Refactor to Clean Architecture'
-      }
-    }
-  },
-  'dashboard-traffic': {
-    title: 'Personal Portfolio Analytics Dashboard',
-    description: 'Real-time analytics dashboard to track portfolio engagement and project activity with dynamic data visualization.',
-    features: [
-      'Real-time visitor tracking',
-      'Interactive charts & data visualization',
-      'Project engagement metrics'
-    ],
-    tech: ['JavaScript', 'Tailwind CSS', 'Node.js'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'https://dashboard-portofolio-ten.vercel.app/dashboard',
-    architecture: {
-      diagram: [
-        { name: 'React Client', icon: 'fab fa-react', tech: 'Frontend' },
-        { name: 'Next.js API', icon: 'fas fa-server', tech: 'Serverless' },
-        { name: 'Database', icon: 'fas fa-database', tech: 'Vercel KV/Postgres' }
-      ],
-      dataFlow: [
-        'Visitor views portfolio project',
-        'Frontend sends beacon event',
-        'Serverless function aggregates stats',
-        'Dashboard fetches live metrics via SWR'
-      ],
-      techDecisions: {
-        why: [
-          'Next.js for unified frontend/backend',
-          'Vercel for zero-config deployment'
-        ],
-        tradeOff: 'Cold starts on serverless functions',
-        next: 'Add specialized analytics for user journey'
-      }
-    }
-  },
-  'ai-insight': {
-    title: 'AI Insights & Activity Analytics',
-    description: 'A cutting-edge AI engine that transforms raw development data into actionable engineering insights. It analyzes GitHub event streams to summarize coding patterns, detect focus areas, and provide strategic career growth recommendations.',
-    features: [
-      'Activity Synthesis via Gemini 1.5 Pro/Flash',
-      'Automated Technical Contribution Analysis',
-      'Topic Clustering (Frontend, DevOps, AI)',
-      'Dynamic Cyberpunk Analytics Dashboard',
-      'Time-Series Filtering (7-Day & 30-Day Windows)'
-    ],
-    tech: ['Google Gemini API', 'Node.js Serverless', 'GitHub REST API', 'Cyberpunk UI', 'JSON-LD'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'ai-career.html',
-    architecture: {
-      diagram: [
-        { name: 'GitHub SDK', icon: 'fab fa-github', tech: 'Data Ingestion' },
-        { name: 'Edge Worker', icon: 'fas fa-microchip', tech: 'Node.js / API' },
-        { name: 'Gemini 1.5', icon: 'fas fa-brain', tech: 'Cognitive Engine' },
-        { name: 'Cyberpunk UI', icon: 'fas fa-rocket', tech: 'Analytics Hub' }
-      ],
-      dataFlow: [
-        'Results rendered with specialized cyberpunk-theme controls'
-      ],
-      techDecisions: {
-        why: [
-          'Gemini 1.5 Pro for long-context analysis of developer history',
-          'Cyberpunk UI for high-visibility dashboard aesthetics'
-        ],
-        tradeOff: 'Real-time API latency vs data synthesis depth',
-        next: 'Add multi-platform activity sync (GitLab/Bitbucket)'
-      }
-    }
-  },
-  'aurev-store': {
-    title: 'AUREV Store',
-    description: 'Modern clothing store website concept with curated product catalog, lookbook, and TikTok-style brand storytelling.',
-    features: [
-      'Responsive layout (desktop/mobile)',
-      'Home hero + brand identity section',
-      'Product catalog grid with preview',
-      'Lookbook / Gallery showcase',
-      'TikTok / Social brand storytelling CTA',
-      'Contact & Newsletter integration',
-      'Premium hover effects & micro-interactions'
-    ],
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'https://aurev-store.vercel.app/',
-    isLiveDemo: true,
-    architecture: {
-      diagram: [
-        { name: 'Navbar', icon: 'fas fa-bars', tech: 'Structure' },
-        { name: 'Hero Section', icon: 'fas fa-star', tech: 'Identity' },
-        { name: 'Product Grid', icon: 'fas fa-tshirt', tech: 'Catalog' },
-        { name: 'Footer', icon: 'fas fa-shoe-prints', tech: 'Info' }
-      ],
-      dataFlow: [
-        'User lands on brand identity hero section',
-        'Product catalog displays items via grid component',
-        'Gallery section handles brand lookbook imagery',
-        'CTA components bridge user to social platforms',
-        'Contact logic handles user engagement'
-      ],
-      techDecisions: {
-        why: [
-          'Vanilla JS for high-speed interaction overhead',
-          'CSS Flex/Grid for responsive layout without heavy frameworks'
-        ],
-        tradeOff: 'Static catalog requires manual updates',
-        next: 'Integrate dynamic product API'
-      }
-    }
-  },
-  'ramadhan-planner': {
-    title: 'Ramadhan Planner',
-    description: 'A dedicated Ramadan productivity suite designed to help users maximize their spiritual journey. It features a holistic approach to productivity with integrated planning, Qur’an tracking, and community features.',
-    features: [
-      'Ramadhan homepage with daily motivation & quotes',
-      'Interactive daily ibadah checklist & planner',
-      'Integrated Qur’an reading section with easy navigation',
-      'Dynamic Khatam tracker (target vs completed)',
-      'Simplified donation section interface',
-      'User settings for theme and layout preferences',
-      'Fully responsive mobile-first architecture',
-      'High-performance UI with smooth transitions'
-    ],
-    tech: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'https://ramadhan-plan.vercel.app/',
-    isLiveDemo: true,
-    architecture: {
-      diagram: [
-        { name: 'Fixed Sidebar', icon: 'fas fa-bars', tech: 'Navigation' },
-        { name: 'Core Modules', icon: 'fas fa-th-large', tech: 'Planner/Quran' },
-        { name: 'Local Engine', icon: 'fas fa-database', tech: 'Storage/State' },
-        { name: 'Vercel Edge', icon: 'fas fa-cloud', tech: 'Deployment' }
-      ],
-      dataFlow: [
-        'Users interact with various feature modules (Planner, Quran, etc.)',
-        'Checklist and progress data persist in localStorage',
-        'State management synchronizes updates across UI components',
-        'Vercel handles optimized asset delivery and hosting',
-        'Mobile-first layout ensures consistency across all devices'
-      ],
-      techDecisions: {
-        why: [
-          'Vanilla tech stack for zero-dependency performance',
-          'Vercel chosen for seamless CI/CD and edge performance'
-        ],
-        tradeOff: 'Manual state management vs reactive frameworks',
-        next: 'Implement server-side sync for multi-device support'
-      }
-    }
-  },
-  'desa-srimahi': {
-    title: 'Website Resmi Desa Srimahi',
-    description: 'Portal resmi Pemerintah Desa Srimahi yang transparan, informatif, dan melayani. Menyajikan informasi profil desa, data statistik penduduk, pemerintahan, layanan publik, berita desa, dan transparansi anggaran.',
-    features: [
-      'Profil desa lengkap dengan data statistik penduduk',
-      'Informasi pemerintahan desa dan struktur organisasi',
-      'Layanan publik dengan akses mudah',
-      'Transparansi anggaran desa (APBDes)',
-      'Berita dan agenda kegiatan desa',
-      'Responsive design untuk semua perangkat'
-    ],
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Vercel'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'https://website-desa-srimahi.vercel.app/',
-    isLiveDemo: true,
-    architecture: {
-      diagram: [
-        { name: 'React SPA', icon: 'fab fa-react', tech: 'Frontend' },
-        { name: 'Vite Build', icon: 'fas fa-bolt', tech: 'Bundler' },
-        { name: 'Tailwind', icon: 'fas fa-palette', tech: 'Styling' },
-        { name: 'Vercel', icon: 'fas fa-cloud', tech: 'Hosting' }
-      ],
-      dataFlow: [
-        'User mengakses portal desa via browser',
-        'React SPA merender halaman profil dan data desa',
-        'Tailwind CSS menangani layout responsif',
-        'Vercel mendistribusikan aset secara optimal via edge network'
-      ],
-      techDecisions: {
-        why: [
-          'React + Vite untuk performa build dan development yang cepat',
-          'Tailwind CSS untuk desain responsif yang konsisten dan modern'
-        ],
-        tradeOff: 'Data statis, perlu update manual untuk informasi terbaru',
-        next: 'Integrasi API backend untuk data desa real-time'
-      }
-    }
-  },
-  'summary-hafiz': {
-    title: 'Portfolio Summary Muhammad Hafiz Fassya',
-    description: 'Website ringkasan portofolio dalam 60 detik yang menampilkan keahlian di bidang Data Engineering, AI/ML, dan Web Systems. Dirancang sebagai overview cepat dan profesional dari profil teknis.',
-    features: [
-      'Ringkasan profil profesional dalam 60 detik',
-      'Highlight core focus areas (Data, ML, Web)',
-      'Personal branding yang kuat dan modern',
-      'Direct links ke Full Portfolio dan GitHub',
-      'Desain minimalis dan responsif',
-      'Animasi smooth dan interaktif'
-    ],
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Vercel'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'https://summary-portofolio.vercel.app/',
-    isLiveDemo: true,
-    architecture: {
-      diagram: [
-        { name: 'React SPA', icon: 'fab fa-react', tech: 'Frontend' },
-        { name: 'Vite Build', icon: 'fas fa-bolt', tech: 'Bundler' },
-        { name: 'Tailwind', icon: 'fas fa-palette', tech: 'Styling' },
-        { name: 'Vercel', icon: 'fas fa-cloud', tech: 'Hosting' }
-      ],
-      dataFlow: [
-        'Pengunjung mengakses summary portfolio',
-        'React merender ringkasan profil dengan animasi',
-        'Highlight area keahlian ditampilkan secara interaktif',
-        'CTA mengarahkan ke portofolio lengkap dan GitHub'
-      ],
-      techDecisions: {
-        why: [
-          'React untuk komponen dinamis dan animasi yang smooth',
-          'Tailwind CSS untuk styling cepat dan konsisten'
-        ],
-        tradeOff: 'Konten statis, perlu deployment ulang untuk update',
-        next: 'Implementasi CMS headless untuk konten dinamis'
-      }
-    }
-  },
-  'clipforge': {
-    title: 'ClipForge Vertical Clip Generator By Fiz',
-    description: 'AI-powered tool yang mengonversi konten video panjang (podcast, interview, dll.) menjadi clip vertikal viral yang dioptimalkan untuk platform media sosial seperti TikTok, Instagram Reels, dan YouTube Shorts.',
-    features: [
-      'AI engagement identification untuk menemukan momen terbaik',
-      'Auto vertical formatting (9:16) untuk media sosial',
-      'Generasi clip otomatis 30-60 detik',
-      'Upload video dengan antarmuka sederhana',
-      'Optimalisasi untuk TikTok, Reels, dan Shorts',
-      'Preview dan download hasil clip'
-    ],
-    tech: ['React', 'Tailwind CSS', 'AI Video API', 'Vercel'],
-    github: 'https://github.com/MuhammadHafizFassya21',
-    demo: 'https://clip-video-by-fiz.vercel.app/',
-    isLiveDemo: true,
-    architecture: {
-      diagram: [
-        { name: 'React UI', icon: 'fab fa-react', tech: 'Frontend' },
-        { name: 'Upload Engine', icon: 'fas fa-upload', tech: 'File Handler' },
-        { name: 'AI Processor', icon: 'fas fa-brain', tech: 'Video Analysis' },
-        { name: 'Clip Output', icon: 'fas fa-film', tech: '9:16 Vertical' }
-      ],
-      dataFlow: [
-        'User mengunggah video panjang ke platform',
-        'AI menganalisis konten untuk menemukan highlight',
-        'Engine memotong dan memformat ke rasio 9:16',
-        'Clip vertikal siap diunduh untuk media sosial'
-      ],
-      techDecisions: {
-        why: [
-          'React untuk UI interaktif dan responsive',
-          'AI Video API untuk analisis konten otomatis'
-        ],
-        tradeOff: 'Ketergantungan pada API eksternal untuk pemrosesan video',
-        next: 'Tambahkan subtitle otomatis dan overlay branding'
-      }
-    }
-  }
-};
-
-function openProjectModal(projectId) {
+// index: position in portfolio.projects (js/portfolio.js)
+function openProjectModal(index) {
+  const { esc, asset, text } = window.portfolio;
   const modal = document.getElementById('projectModal');
   const modalContent = document.getElementById('modalContent');
-  const project = projectData[projectId];
+  const project = window.portfolio.projects[index];
 
   if (!project) return;
 
@@ -1044,99 +385,74 @@ function openProjectModal(projectId) {
     return key.split('.').reduce((obj, k) => (obj || {})[k], t) || defaultText;
   };
 
-  const idMap = {
-    'diamond-analytics-hub': 'diamond',
-    'chronos-forecast': 'chronos',
-    'fraud-detection': 'fraud',
-    'ai-notebook': 'aiNotebook',
-    'tomato-leaf': 'tomatoMobile',
-    'umkm-app': 'umkm',
-    'tomato-web': 'tomatoWeb',
-    'crud-flutter': 'crud',
-    'dashboard-traffic': 'dashboard',
-    'ai-insight': 'aiInsight',
-    'aurev-store': 'aurev',
-    'ramadhan-planner': 'ramadhan',
-    'desa-srimahi': 'srimahi',
-    'summary-hafiz': 'summaryHafiz'
-  };
-
-  const transKey = idMap[projectId] || projectId.replace(/-([a-z])/g, (g) => g[1]);
-
-  const finalTitle = getText(`project.${transKey}.title`, project.title);
-  const finalDesc = getText(`project.${transKey}.desc`, project.description);
+  const lang = currentLang === 'default' ? 'en' : currentLang;
+  const finalTitle = esc(text(project, 'title', lang));
+  const finalDesc = esc(project.detail || text(project, 'description', lang));
 
   const textOverview = getText('cert.tabs.overview', 'Overview');
   const textArch = getText('cert.tabs.architecture', 'Architecture');
 
   // Status Badge Logic
-  const status = projectStatus[projectId];
+  const status = project.status;
   let badgeHtml = '';
   if (status) {
     const badgeText = t.cert && t.cert.badge && t.cert.badge[status] ? t.cert.badge[status] : status;
-    badgeHtml = `<span class="health-badge-modal health-badge-${status}">${badgeText}</span>`;
+    badgeHtml = `<span class="health-badge-modal health-badge-${esc(status)}">${esc(badgeText)}</span>`;
   }
 
-  // Build Architecture HTML if data exists
-  let archHtml = '';
-  if (project.architecture) {
-    const arch = project.architecture;
-
-    // 1. Diagram
-    const diagramHtml = arch.diagram.map(node => `
+  // Build Architecture HTML from whichever parts are filled in
+  const arch = project.architecture || {};
+  const diagramHtml = (arch.diagram || []).map(node => `
       <div class="arch-node">
-        <i class="${node.icon} arch-node-icon"></i>
-        <span class="arch-node-title">${node.name}</span>
-        <span class="arch-node-tech">${node.tech}</span>
+        <i class="${esc(node.icon || 'fas fa-cube')} arch-node-icon"></i>
+        <span class="arch-node-title">${esc(node.name)}</span>
+        <span class="arch-node-tech">${esc(node.tech)}</span>
       </div>
     `).join('<div class="arch-arrow"><i class="fas fa-arrow-down"></i></div>');
-
-    // 2. Data Flow
-    const dataFlowHtml = arch.dataFlow.map(step => `
-      <li class="arch-list-item">${step}</li>
-    `).join('');
-
-    // 3. Tech Decisions
-    const decisionHtml = `
-      <div class="decision-card">
+  const dataFlowHtml = (arch.data_flow || []).map(step => `<li class="arch-list-item">${esc(step)}</li>`).join('');
+  const whyHtml = (arch.why || []).map(reason => `<p>• ${esc(reason)}</p>`).join('');
+  const decisionHtml = `
+      ${whyHtml ? `<div class="decision-card">
         <h5><i class="fas fa-check-circle"></i> Why this stack?</h5>
-        <div class="space-y-1">
-          ${arch.techDecisions.why.map(reason => `<p>• ${reason}</p>`).join('')}
-        </div>
-      </div>
-      <div class="decision-card tradeoff">
+        <div class="space-y-1">${whyHtml}</div>
+      </div>` : ''}
+      ${arch.trade_off ? `<div class="decision-card tradeoff">
         <h5><i class="fas fa-exclamation-triangle"></i> Trade-offs</h5>
-        <p>${arch.techDecisions.tradeOff}</p>
-      </div>
-       <div class="decision-card">
-         <h5><i class="fas fa-rocket"></i> ${getText('cert.arch.nextSteps', 'Next Steps')}</h5>
-        <p>${arch.techDecisions.next}</p>
-      </div>
-    `;
+        <p>${esc(arch.trade_off)}</p>
+      </div>` : ''}
+      ${arch.next ? `<div class="decision-card">
+        <h5><i class="fas fa-rocket"></i> ${getText('cert.arch.nextSteps', 'Next Steps')}</h5>
+        <p>${esc(arch.next)}</p>
+      </div>` : ''}`.trim();
 
-    archHtml = `
+  const archHtml = diagramHtml || dataFlowHtml || decisionHtml ? `
       <div class="arch-grid">
-        <div class="arch-diagram-container">
+        ${diagramHtml ? `<div class="arch-diagram-container">
            <h4 class="arch-section-title"><i class="fas fa-sitemap"></i> High-Level Architecture</h4>
            ${diagramHtml}
-        </div>
+        </div>` : ''}
         <div class="arch-details">
-          <div>
+          ${dataFlowHtml ? `<div>
             <h4 class="arch-section-title"><i class="fas fa-stream"></i> ${getText('cert.arch.dataFlow', 'Data Flow')}</h4>
-            <ul class="arch-list">
-              ${dataFlowHtml}
-            </ul>
-          </div>
-          <div>
+            <ul class="arch-list">${dataFlowHtml}</ul>
+          </div>` : ''}
+          ${decisionHtml ? `<div>
              <h4 class="arch-section-title"><i class="fas fa-lightbulb"></i> ${getText('cert.arch.keyDecisions', 'Key Decisions')}</h4>
              ${decisionHtml}
-          </div>
+          </div>` : ''}
         </div>
       </div>
-    `;
-  } else {
-    archHtml = `<div class="text-center text-slate-400 py-10">Architecture details not available for this project.</div>`;
-  }
+    ` : '<div class="text-center text-slate-400 py-10">Architecture details not available for this project.</div>';
+
+  // Simulators are coded by hand; the admin panel only picks one by name.
+  const simulator = {
+    fraud: { open: 'openSimulator()', icon: 'fa-bolt', color: '#00ff88' },
+    crud: { open: 'openCrudSimulator()', icon: 'fa-users-cog', color: '#38bdf8' },
+    umkm: { open: 'openUmkmDemo()', icon: 'fa-play', color: '#00ff88' }
+  }[project.simulator];
+
+  const features = project.features || [];
+  const techStack = project.tech && project.tech.length ? project.tech : project.tags || [];
 
   // Build Modal Content (Tabs + Views)
   let html = `
@@ -1155,13 +471,13 @@ function openProjectModal(projectId) {
     <div id="modal-tab-overview" class="tab-content block animate-fade-in">
       <p class="text-base mb-6" style="color: #94a3b8;">${finalDesc}</p>
       
-      ${project.screenshots ? `
+      ${project.screenshots && project.screenshots.length ? `
       <div class="mb-6">
         <h4 class="text-lg font-semibold mb-3" style="color: #f8fafc;">Project Screenshots</h4>
         <div class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar snap-x">
           ${project.screenshots.map(src => `
             <div class="flex-shrink-0 w-full sm:w-[400px] aspect-video rounded-lg overflow-hidden border border-[#334155] snap-center hover:border-[#00ff88] transition-colors duration-300">
-              <img src="${src}" class="w-full h-full object-cover" alt="Project Screenshot" loading="lazy">
+              <img src="${asset(src)}" class="w-full h-full object-cover" alt="Project Screenshot" loading="lazy">
             </div>
           `).join('')}
         </div>
@@ -1171,69 +487,62 @@ function openProjectModal(projectId) {
       </div>
       ` : ''}
       
+      ${features.length ? `
       <div class="mb-6">
         <h4 class="text-lg font-semibold mb-3" style="color: #f8fafc;">Key Features</h4>
         <ul class="space-y-2">
-          ${project.features.map(feature => `
+          ${features.map(feature => `
             <li class="flex items-start gap-2">
               <svg class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: #00ff88;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
               </svg>
-              <span style="color: #94a3b8;">${feature}</span>
+              <span style="color: #94a3b8;">${esc(feature)}</span>
             </li>
           `).join('')}
         </ul>
       </div>
+      ` : ''}
       
+      ${techStack.length ? `
       <div class="mb-6">
         <h4 class="text-lg font-semibold mb-3" style="color: #f8fafc;">Tech Stack</h4>
         <div class="flex flex-wrap gap-2">
-          ${project.tech.map(tech => `
+          ${techStack.map(tech => `
             <span class="px-3 py-1 rounded-full text-sm font-medium" style="background-color: #0b0f14; color: #94a3b8; border: 1px solid #334155;">
-              ${tech}
+              ${esc(tech)}
             </span>
           `).join('')}
         </div>
       </div>
       
+      ` : ''}
+      
       <div class="flex gap-3">
+        ${project.github ? `
         <a 
-          href="${project.github}" 
+          href="${esc(project.github)}" 
           target="_blank"
           rel="noopener noreferrer"
           class="flex-1 px-6 py-3 rounded-lg text-center font-medium transition-colors duration-200 focus:outline-none focus:ring-2"
           style="background-color: #00ff88; color: #0b0f14;">
           <i class="fab fa-github mr-2"></i>View on GitHub
         </a>
-        ${project.isLiveDemo ? `
+        ` : ''}
+        ${simulator ? `
           <button 
-            onclick="openLiveDemo('${projectId}')" 
-            class="flex-1 px-6 py-3 rounded-lg text-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 hover:bg-[#00ff88] hover:text-[#0b0f14] group"
-            style="background-color: transparent; color: #00ff88; border: 1px solid #00ff88;">
-            <i class="fas fa-play mr-2 group-hover:animate-pulse"></i>Live Demo
-          </button>
-        ` : project.isSimulator ? `
-          <button 
-            onclick="openSimulator()" 
-            class="flex-1 px-6 py-3 rounded-lg text-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 hover:bg-[#00ff88] hover:text-[#0b0f14] group"
-            style="background-color: transparent; color: #00ff88; border: 1px solid #00ff88;">
-            <i class="fas fa-bolt mr-2 group-hover:animate-pulse"></i>Live Demo
-          </button>
-        ` : project.isCrudSimulator ? `
-          <button 
-            onclick="openCrudSimulator()" 
-            class="flex-1 px-6 py-3 rounded-lg text-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 hover:bg-[#38bdf8] hover:text-[#0b0f14] group"
-            style="background-color: transparent; color: #38bdf8; border: 1px solid #38bdf8;">
-            <i class="fas fa-users-cog mr-2 group-hover:animate-pulse"></i>Live Demo
+            onclick="${simulator.open}" 
+            class="flex-1 px-6 py-3 rounded-lg text-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 hover:bg-[${simulator.color}] hover:text-[#0b0f14] group"
+            style="background-color: transparent; color: ${simulator.color}; border: 1px solid ${simulator.color};">
+            <i class="fas ${simulator.icon} mr-2 group-hover:animate-pulse"></i>Live Demo
           </button>
         ` : project.demo ? `
           <a 
-            href="${project.demo}" 
+            href="${esc(project.demo)}" 
             target="_blank"
             rel="noopener noreferrer"
-            class="flex-1 px-6 py-3 rounded-lg text-center font-medium transition-colors duration-200 focus:outline-none focus:ring-2"
-            style="background-color: #0b0f14; color: #94a3b8; border: 1px solid #334155;">
-            <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+            class="flex-1 px-6 py-3 rounded-lg text-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 hover:bg-[#00ff88] hover:text-[#0b0f14] group"
+            style="background-color: transparent; color: #00ff88; border: 1px solid #00ff88;">
+            <i class="fas fa-play mr-2 group-hover:animate-pulse"></i>Live Demo
           </a>
         ` : ''}
       </div>
@@ -1301,24 +610,6 @@ if (projectModal) {
 }
 
 // ===== Language Switcher Logic =====
-// Project Status Data
-const projectStatus = {
-  'diamond-analytics-hub': 'active',
-  'fraud-detection': 'experimental',
-  'ai-notebook': 'active',
-  'tomato-leaf': 'maintained',
-  'umkm-app': 'active',
-  'tomato-web': 'maintained',
-  'crud-flutter': 'archived',
-  'dashboard-traffic': 'active',
-  'ai-insight': 'active',
-  'aurev-store': 'active',
-  'ramadhan-planner': 'active',
-  'desa-srimahi': 'active',
-  'summary-hafiz': 'active',
-  'clipforge': 'active'
-};
-
 const translations = {
   en: {
     role: "Data Engineer Enthusiast",
@@ -1398,68 +689,6 @@ const translations = {
         btn: "Go to GitHub"
       }
     },
-    project: {
-      diamond: {
-        title: "Diamond Analytics Hub",
-        desc: "Real-time automation from Raw Ingestion to Analytical Warehouse. Includes pipeline health monitoring, audit trail, trend insights, and forecasting alerts."
-      },
-      fraud: {
-        title: "Fraud Detection Mobile Banking (XGBoost)",
-        desc: "Machine learning model to detect fraudulent transactions with preprocessing pipeline and performance metrics evaluation."
-      },
-      aiNotebook: {
-        title: "Aplikasi Mobile Notebook Berbasis AI",
-        desc: "Note-taking app with AI features to summarize ideas, organize notes, and boost productivity."
-      },
-      tomatoMobile: {
-        title: "Tomato Leaf Classification (Transfer Learning)",
-        desc: "Mobile app for tomato disease classification using transfer learning, optimized for mobile deployment."
-      },
-      umkm: {
-        title: "UMKM Management App",
-        desc: "Mobile application to help small business owners manage basic data and operational workflows efficiently."
-      },
-      tomatoWeb: {
-        title: "Tomato Leaf Classification Web",
-        desc: "Web application for tomato leaf classification with upload → prediction → results flow."
-      },
-      crud: {
-        title: "Student CRUD App (Flutter)",
-        desc: "Flutter application for managing student data with clean interface and end-to-end CRUD operations."
-      },
-      dashboard: {
-        title: "Personal Portfolio Analytics Dashboard",
-        desc: "Real-time analytics dashboard to track portfolio engagement and project activity with dynamic data visualization."
-      },
-      aiInsight: {
-        title: "AI Advisor — Insights Dashboard",
-        desc: "AI-powered analytics system integrated into the portfolio that transforms coding activity into professional highlights."
-      },
-      aurev: {
-        title: "AUREV Store (Clothing E-Commerce Landing + Catalog)",
-        desc: "Modern clothing store website concept with curated product catalog, lookbook, and TikTok-style brand storytelling."
-      },
-      ramadhan: {
-        title: "Ramadhan Planner",
-        desc: "A Ramadan productivity web app with planner, Qur’an reading, khatam tracker, and donation features in a calm dark UI."
-      },
-      srimahi: {
-        title: "Official Srimahi Village Website",
-        desc: "Official Srimahi Village Government portal featuring village profile, population statistics, public services, and budget transparency."
-      },
-      summaryHafiz: {
-        title: "Portfolio Summary Muhammad Hafiz Fassya",
-        desc: "A 60-second portfolio summary website showcasing expertise in Data Engineering, AI/ML, and Web Systems."
-      },
-      clipforge: {
-        title: "ClipForge Vertical Clip Generator By Fiz",
-        desc: "AI-powered tool that converts long-form videos into viral vertical clips optimized for TikTok, Reels, and Shorts."
-      },
-      chronos: {
-        title: "Chronos: Time Series Forecasting",
-        desc: "A collection of pretrained models for zero-shot probabilistic time series forecasting, leveraging language model architectures to transform time series into tokens."
-      }
-    },
     hiring: {
       title: "Technical Summary",
       subtitle: "A concise summary of my qualifications, focus, and value proposition.",
@@ -1501,14 +730,6 @@ const translations = {
       }
     },
     cert: {
-      tag: {
-        onlineCourse: "ONLINE COURSE",
-        webinar: "ACADEMIC WEBINAR",
-        industry: "INDUSTRY EVENT",
-        blockchainEvent: "BLOCKCHAIN EVENT",
-        workshop: "WORKSHOP",
-        practicum: "ACADEMIC PRACTICUM"
-      },
       tabs: {
         overview: "Overview",
         architecture: "Architecture"
@@ -1717,68 +938,6 @@ const translations = {
         btn: "Buka GitHub"
       }
     },
-    project: {
-      diamond: {
-        title: "Diamond Analytics Hub",
-        desc: "Otomasi real-time dari Raw Ingestion ke Analytical Warehouse. Mencakup pemantauan kesehatan pipeline, jejak audit, wawasan tren, dan peringatan prakiraan."
-      },
-      fraud: {
-        title: "Deteksi Penipuan Mobile Banking (XGBoost)",
-        desc: "Model machine learning untuk mendeteksi transaksi curang dengan pipeline pra-pemrosesan dan evaluasi metrik performa."
-      },
-      aiNotebook: {
-        title: "Aplikasi Mobile Notebook Berbasis AI",
-        desc: "Aplikasi pencatat dengan fitur AI untuk merangkum ide, mengatur catatan, dan meningkatkan produktivitas."
-      },
-      tomatoMobile: {
-        title: "Klasifikasi Daun Tomat (Transfer Learning)",
-        desc: "Aplikasi mobile untuk klasifikasi penyakit tomat menggunakan transfer learning, dioptimalkan untuk deployment mobile."
-      },
-      umkm: {
-        title: "Aplikasi Manajemen UMKM",
-        desc: "Aplikasi mobile untuk membantu pemilik usaha kecil mengelola data dasar dan alur kerja operasional secara efisien."
-      },
-      tomatoWeb: {
-        title: "Web Klasifikasi Daun Tomat",
-        desc: "Aplikasi web untuk klasifikasi daun tomat dengan alur unggah → prediksi → hasil."
-      },
-      crud: {
-        title: "Aplikasi CRUD Siswa (Flutter)",
-        desc: "Aplikasi Flutter untuk mengelola data siswa dengan antarmuka bersih dan operasi CRUD menyeluruh."
-      },
-      dashboard: {
-        title: "Dasbor Analitik Portofolio Pribadi",
-        desc: "Dasbor analitik real-time untuk melacak keterlibatan portofolio dan aktivitas proyek dengan visualisasi data dinamis."
-      },
-      aiInsight: {
-        title: "AI Advisor — Dasbor Analitik",
-        desc: "Sistem analisis bertenaga AI yang terintegrasi ke portofolio untuk mengubah aktivitas coding menjadi sorotan profesional."
-      },
-      aurev: {
-        title: "AUREV Store (Produk Katalog & Landing Page)",
-        desc: "Konsep website toko pakaian modern dengan katalog produk, lookbook, dan brand storytelling gaya TikTok."
-      },
-      ramadhan: {
-        title: "Ramadhan Planner",
-        desc: "Aplikasi produktivitas Ramadan dengan fitur planner, tadarus Al-Qur'an, pelacak khatam, dan donasi dalam UI gelap yang tenang."
-      },
-      srimahi: {
-        title: "Website Resmi Desa Srimahi",
-        desc: "Portal resmi Pemerintah Desa Srimahi yang transparan dan informatif, menyajikan profil desa, data statistik penduduk, layanan publik, dan transparansi anggaran."
-      },
-      summaryHafiz: {
-        title: "Portfolio Summary Muhammad Hafiz Fassya",
-        desc: "Website ringkasan portofolio 60 detik yang menampilkan keahlian di bidang Data Engineering, AI/ML, dan Web Systems secara ringkas dan profesional."
-      },
-      clipforge: {
-        title: "ClipForge Vertical Clip Generator By Fiz",
-        desc: "Tool bertenaga AI yang mengubah video panjang menjadi clip vertikal viral untuk TikTok, Reels, dan Shorts secara otomatis."
-      },
-      chronos: {
-        title: "Chronos: Peramalan Deret Waktu",
-        desc: "Kumpulan model terlatih untuk peramalan deret waktu probabilistik zero-shot, memanfaatkan arsitektur model bahasa untuk mengubah deret waktu menjadi token."
-      }
-    },
     hiring: {
       title: "Ringkasan Teknis",
       subtitle: "Ringkasan kualifikasi, fokus, dan nilai tambah saya secara singkat.",
@@ -1815,14 +974,6 @@ const translations = {
       }
     },
     cert: {
-      tag: {
-        onlineCourse: "KURSUS ONLINE",
-        webinar: "WEBINAR AKADEMIK",
-        industry: "ACARA INDUSTRI",
-        blockchainEvent: "ACARA BLOCKCHAIN",
-        workshop: "LOKAKARYA",
-        practicum: "PRAKTIKUM AKADEMIK"
-      },
       tabs: {
         overview: "Ringkasan",
         architecture: "Arsitektur"
@@ -2008,8 +1159,8 @@ document.addEventListener('DOMContentLoaded', () => {
   updateDropdownUI(savedLang);
   applyLanguage(savedLang);
 
-  // Render Project Badges
-  renderProjectBadges(savedLang);
+  // Cards arrive after this; the language may have changed by then.
+  window.portfolio.ready.then(() => applyPortfolioLanguage(localStorage.getItem('siteLang') || 'default'));
 
   // Toggle Menu
   langToggle.addEventListener('click', (e) => {
@@ -2033,7 +1184,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('siteLang', lang);
       updateDropdownUI(lang);
       applyLanguage(lang);
-      renderProjectBadges(lang);
+      applyPortfolioLanguage(lang);
 
       // Close menu
       langMenu.classList.add('scale-0');
@@ -2062,6 +1213,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (img) img.classList.add('opacity-80');
       }
     });
+  }
+
+  function applyPortfolioLanguage(lang) {
+    const { projects, certificates, text } = window.portfolio;
+    const details = translations[lang]?.btn?.details || 'Details';
+    const translate = (selector, items) => document.querySelectorAll(selector).forEach((card, i) => {
+      card.querySelectorAll('[data-field]').forEach(el => {
+        el.textContent = text(items[i], el.dataset.field, lang);
+      });
+    });
+    translate('.project-card', projects);
+    translate('.cert-card', certificates);
+    document.querySelectorAll('[data-project-details]').forEach(btn => { btn.textContent = details; });
   }
 
   function applyLanguage(lang) {
@@ -2485,19 +1649,12 @@ const demoData = [
 
 let currentDemoRef = [...demoData]; // Local state for demo manipulation
 
-function openLiveDemo(projectId) {
-  const modal = document.getElementById('liveDemoModal');
-  const projectTitle = document.getElementById('demoProjectTitle');
-
-  if (projectId === 'umkm-app') {
-    projectTitle.textContent = "UMKM Management App Demo";
-    renderDemoGrid(demoData);
-    renderDemoList(currentDemoRef);
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  } else if (projectData[projectId] && projectData[projectId].demo) {
-    window.open(projectData[projectId].demo, '_blank');
-  }
+function openUmkmDemo() {
+  document.getElementById('demoProjectTitle').textContent = "UMKM Management App Demo";
+  renderDemoGrid(demoData);
+  renderDemoList(currentDemoRef);
+  document.getElementById('liveDemoModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 
 function closeLiveDemo() {
@@ -2596,48 +1753,6 @@ function switchDemoScreen(index) {
   tabs.forEach((t, i) => {
     if (i === index) t.classList.add('active');
     else t.classList.remove('active');
-  });
-}
-
-// ===== Project Health Badges Logic =====
-function renderProjectBadges(lang) {
-  const t = translations[lang === 'default' ? 'en' : lang] || translations['en'];
-
-  // Find project cards based on onclick attribute
-  // Selector looks for onclick="openProjectModal('...')"
-  const cards = document.querySelectorAll('[onclick^="openProjectModal"]');
-
-  cards.forEach(btn => {
-    // Extract projectId from onclick string: openProjectModal('id')
-    const match = btn.getAttribute('onclick').match(/'([^']+)'/);
-    if (!match) return;
-
-    const projectId = match[1];
-    const status = projectStatus[projectId];
-
-    if (!status) return;
-
-    // Find image container to inject badge
-    const cardArticle = btn.closest('.project-card');
-    if (!cardArticle) return;
-
-    const imgContainer = cardArticle.querySelector('.aspect-video');
-    if (!imgContainer) return;
-
-    // Check if badge already exists
-    let badge = imgContainer.querySelector('.health-badge');
-
-    // If not, create it
-    if (!badge) {
-      badge = document.createElement('span');
-      // Append badge to container
-      imgContainer.appendChild(badge);
-    }
-
-    // Set class and text
-    badge.className = `health-badge health-badge-${status}`;
-    const badgeText = t.badge && t.badge[status] ? t.badge[status] : status;
-    badge.textContent = badgeText;
   });
 }
 

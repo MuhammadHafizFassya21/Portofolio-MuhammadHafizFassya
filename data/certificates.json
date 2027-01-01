@@ -1,0 +1,501 @@
+[
+  {
+    "title": "Seminar Nasional Bela Negara 2023",
+    "type": "NATIONAL SEMINAR",
+    "issuer": "Universitas Pembangunan Nasional “Veteran” Jakarta",
+    "image": "/images/sertifikat10.JPG",
+    "takeaway": "Mengkaji kontribusi pemuda dan teknologi informasi dalam memperkuat kedaulatan bangsa serta etika pemanfaatan ruang siber nasional.",
+    "skills": [
+      "Digital Ethics",
+      "Civic Responsibility",
+      "Strategic Thinking"
+    ]
+  },
+  {
+    "title": "Junior Data Scientist – Competency Workshop",
+    "type": "CERTIFICATION TRAINING",
+    "issuer": "Fakultas Ilmu Komputer, Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat9.JPG",
+    "takeaway": "Menyelesaikan pelatihan persiapan sertifikasi kompetensi data science: pra-pemrosesan data, pemodelan machine learning, dan evaluasi performa model.",
+    "skills": [
+      "Data Science Lifecycle",
+      "Machine Learning",
+      "Model Evaluation"
+    ]
+  },
+  {
+    "title": "Jaringan Komputer 1",
+    "type": "ACADEMIC PRACTICUM",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat8.JPG",
+    "takeaway": "Menguasai model layer OSI/TCP-IP, perhitungan subnetting VLSM/CIDR, routing protokol dasar, dan simulasi topologi jaringan data.",
+    "skills": [
+      "Networking (TCP/IP)",
+      "Subnetting VLSM",
+      "Network Config"
+    ]
+  },
+  {
+    "title": "Analisis Numerik",
+    "type": "ACADEMIC PRACTICUM",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat7.JPG",
+    "takeaway": "Menguasai algoritma aproksimasi numerik, optimasi matriks, interpolasi polinomial, dan analisis galat komputasi matematis.",
+    "skills": [
+      "Numerical Methods",
+      "Error Analysis",
+      "Mathematical Modeling"
+    ]
+  },
+  {
+    "title": "Pemrograman Berorientasi Objek",
+    "type": "ACADEMIC PRACTICUM",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat6.JPG",
+    "takeaway": "Lulus praktikum dengan menerapkan 4 pilar OOP (Encapsulation, Inheritance, Polymorphism, Abstraction) secara clean architecture di Java.",
+    "skills": [
+      "OOP",
+      "Java",
+      "Clean Architecture"
+    ]
+  },
+  {
+    "title": "Dasar-dasar Sistem Digital",
+    "type": "ACADEMIC PRACTICUM",
+    "type_id": "PRAKTIKUM AKADEMIK",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat5.JPG",
+    "takeaway": "Menguasai aljabar Boolean, tabel kebenaran, gerbang logika dasar, serta simulasi rangkaian sekuensial dan kombinasional.",
+    "skills": [
+      "Digital Logic",
+      "Boolean Algebra",
+      "Circuit Simulation"
+    ]
+  },
+  {
+    "title": "Laboratorium Sistem Operasi",
+    "type": "ACADEMIC PRACTICUM",
+    "type_id": "PRAKTIKUM AKADEMIK",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat4.JPG",
+    "takeaway": "Lulus praktikum dengan nilai memuaskan: manajemen alokasi memori, proses konkurensi (threads/mutex), dan administrasi Linux CLI/Bash.",
+    "skills": [
+      "Linux/Unix CLI",
+      "Process Scheduling",
+      "Memory Management"
+    ]
+  },
+  {
+    "title": "Seminar Nasional Bela Negara",
+    "type": "ACADEMIC WEBINAR",
+    "type_id": "WEBINAR AKADEMIK",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat3.JPG",
+    "takeaway": "Memperluas wawasan mengenai ketahanan siber nasional, kedaulatan data digital, dan kontribusi nyata mahasiswa informatika bagi bangsa.",
+    "skills": [
+      "Cyber Awareness",
+      "Data Sovereignty",
+      "Critical Thinking"
+    ]
+  },
+  {
+    "title": "Specialized Skill Training",
+    "type": "ACADEMIC WEBINAR",
+    "type_id": "WEBINAR AKADEMIK",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat2.JPG",
+    "takeaway": "Mengikuti pelatihan keahlian teknis terspesialisasi guna penguatan kompetensi sains data terapan dan rekayasa perangkat lunak.",
+    "skills": [
+      "Specialized IT Skills",
+      "Applied Computing",
+      "Problem Solving"
+    ]
+  },
+  {
+    "title": "Pendidikan Karakter Bangsa",
+    "type": "WORKSHOP",
+    "type_id": "LOKAKARYA",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat1.jpeg",
+    "takeaway": "Menginternalisasi prinsip integritas akademik, etika profesional teknologi informasi, jiwa kepemimpinan adaptif, dan kolaborasi tim.",
+    "skills": [
+      "Professional Ethics",
+      "Leadership",
+      "Integrity"
+    ]
+  },
+  {
+    "title": "AI Web Development with Lovable & Antigravity",
+    "type": "INDUSTRY EVENT",
+    "type_id": "ACARA INDUSTRI",
+    "issuer": "Dicoding Indonesia x Indosat Ooredoo Hutchison",
+    "image": "/images/sertifikat13.JPG",
+    "takeaway": "Membangun aplikasi web interaktif nyata secara cepat dan adaptif menggunakan framework AI terdepan (Lovable & Antigravity).",
+    "skills": [
+      "AI-Assisted Dev",
+      "Rapid Prototyping",
+      "Modern Web Apps"
+    ]
+  },
+  {
+    "title": "Full-Stack Development Industry Skillset",
+    "type": "ACADEMIC WEBINAR",
+    "type_id": "WEBINAR AKADEMIK",
+    "issuer": "Universitas Siber Indonesia",
+    "image": "/images/sertifikat12.JPG",
+    "takeaway": "Mendalami arsitektur modern full-stack development, integrasi RESTful API terstandar, dan protokol keamanan aplikasi web masa kini.",
+    "skills": [
+      "Full-Stack Architecture",
+      "REST API",
+      "Web Security"
+    ]
+  },
+  {
+    "title": "FGD Outcome-Based Education (OBE)",
+    "type": "WORKSHOP",
+    "type_id": "LOKAKARYA",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat16.jpeg",
+    "takeaway": "Berpartisipasi aktif dalam perumusan kurikulum Outcome-Based Education (OBE) guna penyelarasan standar lulusan dengan kebutuhan industri.",
+    "skills": [
+      "Academic Analysis",
+      "Curriculum OBE",
+      "Communication"
+    ]
+  },
+  {
+    "title": "Python Numpy Introduction Part 1",
+    "type": "ONLINE COURSE",
+    "issuer": "Course",
+    "image": "/images/Sertifikat21.JPG",
+    "takeaway": "Menguasai komputasi numerik vektorisasi, manipulasi array N-dimensi, pembedahan matriks linier, dan slicing performa tinggi.",
+    "skills": [
+      "Python",
+      "NumPy",
+      "Numerical Operations"
+    ]
+  },
+  {
+    "title": "Github Portfolio",
+    "type": "ONLINE COURSE",
+    "issuer": "Course",
+    "image": "/images/Sertifikat20.JPG",
+    "takeaway": "Membangun repositori kode berstandar industri, alur kolaborasi Git modern (branching, PR, issues), dan penulisan dokumentasi teknis.",
+    "skills": [
+      "Git & GitHub",
+      "Version Control",
+      "Documentation"
+    ]
+  },
+  {
+    "title": "Data Science Fundamental",
+    "type": "ONLINE COURSE",
+    "issuer": "Course",
+    "image": "/images/Sertifikat19.JPG",
+    "takeaway": "Memahami metodologi komprehensif data science: pengumpulan data mentah, data cleaning, analisis statistik deskriptif, dan visualisasi.",
+    "skills": [
+      "Data Analytics",
+      "Statistics",
+      "Data Cleaning"
+    ]
+  },
+  {
+    "title": "Basic Database Interaction",
+    "type": "ONLINE COURSE",
+    "issuer": "Course",
+    "image": "/images/Sertifikat18.JPG",
+    "takeaway": "Menguasai sintaks SQL fundamental (DDL, DML), pemodelan relasi tabel (ERD), dan optimasi query data dasar.",
+    "skills": [
+      "SQL",
+      "Relational Database",
+      "CRUD Operations"
+    ]
+  },
+  {
+    "title": "Financial Literacy for Developers",
+    "type": "ONLINE COURSE",
+    "type_id": "KURSUS ONLINE",
+    "issuer": "Dicoding Indonesia",
+    "image": "/images/sertifikat11.JPG",
+    "takeaway": "Menyelesaikan modul literasi finansial terapan bagi software engineer: budgeting proyek, alokasi aset, dan manajemen risiko investasi.",
+    "skills": [
+      "Financial Management",
+      "Project Budgeting",
+      "Risk Management"
+    ]
+  },
+  {
+    "title": "DevCoach 227: Unlock Potensi Cuan via Product",
+    "type": "INDUSTRY EVENT",
+    "type_id": "ACARA INDUSTRI",
+    "issuer": "Dicoding Indonesia",
+    "image": "/images/sertifikat14.JPG",
+    "takeaway": "Mendalami strategi lifecycle pengembangan produk digital terintegrasi, validasi market-fit, dan monetisasi solusi software.",
+    "skills": [
+      "Product Development",
+      "Market Fit",
+      "Monetization Strategy"
+    ]
+  },
+  {
+    "title": "Zero-Knowledge Proof Trusted Setup Contribution",
+    "type": "BLOCKCHAIN EVENT",
+    "type_id": "ACARA BLOCKCHAIN",
+    "issuer": "Zerobase & Guinness World Records",
+    "image": "/images/sertifikat15.png",
+    "takeaway": "Tercatat sebagai kontributor resmi dalam pemecahan Rekor Dunia Guinness untuk Zero-Knowledge Proof (ZKP) Trusted Setup Ceremony.",
+    "skills": [
+      "Zero-Knowledge Proof",
+      "Cryptography",
+      "Distributed Web3"
+    ]
+  },
+  {
+    "title": "Belajar Penggunaan Generative AI",
+    "type": "CERTIFICATE OF COMPLETION",
+    "issuer": "Dicoding Indonesia",
+    "image": "/images/sertifikat24.JPG",
+    "takeaway": "Menuntaskan modul fundamental arsitektur Generative AI, rekayasa prompt berbasis konteks, serta etika pemanfaatan AI.",
+    "skills": [
+      "Generative AI",
+      "Context Prompting",
+      "AI Ethics"
+    ]
+  },
+  {
+    "title": "AI Praktis untuk Produktivitas",
+    "type": "CERTIFICATE OF COMPLETION",
+    "issuer": "Dicoding Indonesia",
+    "image": "/images/sertifikat23.JPG",
+    "takeaway": "Lulus evaluasi kompetensi implementasi AI terapan untuk meningkatkan efisiensi riset, koding, dan pengolahan data dokumen.",
+    "skills": [
+      "Applied AI",
+      "Prompt Design",
+      "Task Automation"
+    ]
+  },
+  {
+    "title": "Sertifikat Magang Kerja",
+    "type": "INTERNSHIP CERTIFICATE",
+    "issuer": "Persatuan Insinyur Indonesia (PII)",
+    "image": "/images/sertifikat22.JPG",
+    "takeaway": "Lulus magang IT dengan evaluasi memuaskan; berkontribusi pada pengembangan sistem anggota, Kartu VA, STRI, FAIP, dan integrasi database.",
+    "skills": [
+      "IT Operations",
+      "System Integration",
+      "SQL Database"
+    ]
+  },
+  {
+    "title": "Sertifikat Webinar Data Science",
+    "type": "WEBINAR CERTIFICATE",
+    "issuer": "BEM FASILKOM Universitas Bhayangkara Jakarta Raya",
+    "image": "/images/sertifikat26.jpeg",
+    "takeaway": "Memperoleh pemahaman komprehensif terkait peran data scientist modern, eksplorasi data (EDA), dan pemodelan prediktif.",
+    "skills": [
+      "Data Science",
+      "EDA",
+      "Predictive Modeling"
+    ]
+  },
+  {
+    "title": "Sertifikat AI for Work Productivity",
+    "type": "SHORT CLASS CERTIFICATE",
+    "issuer": "MySkill",
+    "image": "/images/sertifikat25.PNG",
+    "takeaway": "Menguasai teknik akselerasi alur kerja profesional dan otomatisasi tugas harian berbasis integrasi AI tools modern.",
+    "skills": [
+      "AI Automation",
+      "Productivity Tools",
+      "Workflow Design"
+    ]
+  },
+  {
+    "title": "Sertifikat AI Mini Camp Led by Dicoding",
+    "type": "AI CERTIFICATE",
+    "issuer": "Dicoding Indonesia",
+    "image": "/images/sertifikat27.jpeg",
+    "takeaway": "Menyelesaikan bootcamp intensif AI, memahami alur machine learning pipeline, serta pemanfaatan LLM untuk solusi nyata.",
+    "skills": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Prompt Engineering"
+    ]
+  },
+  {
+    "title": "Belajar Penerapan Data Science dengan Microsoft Fabric",
+    "type": "MICROSOFT TECHNOLOGY CERTIFICATE",
+    "issuer": "Dicoding Indonesia – Microsoft",
+    "date": "September 30, 2026 • ID: 0LZ0J2JWQX65",
+    "image": "/images/Sertifikat34.PNG",
+    "takeaway": "Successfully completed an end-to-end Data Science course using Microsoft Fabric, covering data exploration, data preprocessing, machine learning model development, experiment tracking with MLflow, model deployment, and batch prediction.",
+    "skills": [
+      "Microsoft Fabric",
+      "Data Science",
+      "Data Preprocessing",
+      "Machine Learning",
+      "MLflow",
+      "Data Analytics"
+    ]
+  },
+  {
+    "title": "Hadoop 101",
+    "type": "BIG DATA TECHNOLOGY CERTIFICATE",
+    "issuer": "Cognitive Class – IBM Developer Skills Network",
+    "date": "September 22, 2026",
+    "image": "/images/Sertifikat33.PNG",
+    "takeaway": "Successfully completed IBM's introductory Hadoop 101 course, developing foundational familiarity with Apache Hadoop and its role in the Big Data technology ecosystem.",
+    "skills": [
+      "Apache Hadoop",
+      "Big Data Fundamentals",
+      "Distributed Computing",
+      "Data Technologies"
+    ]
+  },
+  {
+    "title": "Big Data 101",
+    "type": "BIG DATA CERTIFICATE",
+    "issuer": "Cognitive Class – IBM Developer Skills Network",
+    "date": "September 22, 2026",
+    "image": "/images/Sertifikat32.PNG",
+    "takeaway": "Successfully completed IBM's Big Data 101 course, establishing foundational knowledge of Big Data concepts and technologies through the IBM Developer Skills Network learning program.",
+    "skills": [
+      "Big Data Fundamentals",
+      "Data Technologies",
+      "Data Management",
+      "Big Data Concepts"
+    ]
+  },
+  {
+    "title": "Belajar Dasar Data Science",
+    "type": "DATA SCIENCE CERTIFICATE",
+    "issuer": "Dicoding Indonesia – Google Developers Authorized Training Partner",
+    "date": "September 26, 2026 • ID: JLX1K2G0GP72",
+    "image": "/images/Sertifikat31.PNG",
+    "takeaway": "Successfully completed a foundational Data Science course, gaining knowledge of data science principles, data analysis processes, supporting technologies, and introductory machine learning concepts. Explored various tools such as SQL, NoSQL, Excel, SPSS, Tableau, Python, and R.",
+    "skills": [
+      "Data Science Fundamentals",
+      "Data Analysis",
+      "Machine Learning",
+      "SQL & NoSQL",
+      "Data Visualization",
+      "Data Analytics Tools"
+    ]
+  },
+  {
+    "title": "BEYOND EXCEL: How Modern Companies Process Data",
+    "type": "DATA SEMINAR CERTIFICATE",
+    "issuer": "Developer Student Clubs – Universitas Bhayangkara Jakarta Raya",
+    "date": "June 20, 2026",
+    "image": "/images/Sertifikat30.PNG",
+    "takeaway": "Participated in a seminar exploring how modern companies process and utilize data, gaining additional insights into the role of data processing in today's business and technology environments.",
+    "skills": [
+      "Microsoft Excel",
+      "Data Processing",
+      "Data Literacy",
+      "Business Data Concepts"
+    ]
+  },
+  {
+    "title": "Belajar Dasar Structured Query Language (SQL)",
+    "type": "DATABASE CERTIFICATE",
+    "issuer": "Dicoding Indonesia",
+    "date": "September 26, 2026 • ID: 4EXGJK5Y1XRL",
+    "image": "/images/Sertifikat36.PNG",
+    "takeaway": "Successfully completed a foundational SQL course, developing the ability to understand relational databases, work with Database Management Systems (DBMS), and perform database operations using SQL queries, including data retrieval, insertion, updating, and deletion.",
+    "skills": [
+      "Structured Query Language (SQL)",
+      "Database Management Systems",
+      "Relational Databases",
+      "Data Querying",
+      "SQL (DDL & DML)"
+    ]
+  },
+  {
+    "title": "NoSQL and DBaaS 101",
+    "type": "DATABASE CERTIFICATE",
+    "issuer": "Cognitive Class – IBM Developer Skills Network",
+    "date": "October 6, 2026",
+    "image": "/images/Sertifikat35.PNG",
+    "takeaway": "Successfully completed IBM's introductory course on NoSQL databases and Database-as-a-Service (DBaaS), gaining foundational knowledge of modern database technologies and database service concepts.",
+    "skills": [
+      "NoSQL Databases",
+      "Database Fundamentals",
+      "Database as a Service (DBaaS)",
+      "Data Management"
+    ]
+  },
+  {
+    "title": "PopSurvey Campus Ambassador Batch II",
+    "type": "CAMPUS AMBASSADOR CERTIFICATE",
+    "issuer": "PopSurvey by Populix",
+    "date": "October 6, 2026",
+    "image": "/images/Sertifikat29.jfif",
+    "takeaway": "Successfully fulfilled the role of PopBuddy in the PopSurvey Campus Ambassador Batch II program, demonstrating involvement in campus ambassador activities from July – September 2026.",
+    "skills": [
+      "Campus Ambassadorship",
+      "Brand Advocacy",
+      "Community Engagement",
+      "Communication"
+    ]
+  },
+  {
+    "title": "MySkill Campus Ambassador Batch 2",
+    "type": "AMBASSADORSHIP CERTIFICATE",
+    "issuer": "MySkill",
+    "date": "August 18, 2026",
+    "image": "/images/Sertifikat28.jpeg",
+    "takeaway": "Successfully completed the MySkill Campus Ambassador Batch 2 program as a Level 2 Prime Ambassador, contributing to the campus ambassador program during May – August 2026.",
+    "skills": [
+      "Campus Ambassadorship",
+      "Community Engagement",
+      "Communication",
+      "Brand Representation"
+    ]
+  },
+  {
+    "title": "Samsung Innovation Campus – Python Programming",
+    "type": "PROGRAM COMPLETION",
+    "issuer": "Samsung Electronics Indonesia",
+    "date": "October 31, 2026",
+    "image": "/images/Sertifikat37.PNG",
+    "takeaway": "Successfully completed Stage 1: Code Kickstart – Python Programming under Samsung Innovation Campus Batch 8. Completed 26 hours of structured learning covering Python fundamentals, variables and data types, control flow, loops, functions, data structures, file handling, and hands-on Python projects, alongside introductory sessions on Generative AI and productivity.",
+    "skills": [
+      "Python Programming",
+      "Programming Fundamentals",
+      "Generative AI & Prompting",
+      "Data Structures",
+      "Problem Solving",
+      "File Handling & CSV"
+    ]
+  },
+  {
+    "title": "National Seminar on Applied Police Science",
+    "type": "SEMINAR PARTICIPANT",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "date": "December 1, 2026",
+    "image": "/images/Sertifikat39.PNG",
+    "takeaway": "Participated in a national seminar exploring the role of Police Science as an Applied Science in strengthening law enforcement professionalism, particularly in combating corruption and money laundering crimes.",
+    "skills": [
+      "Law Enforcement Awareness",
+      "Applied Police Science",
+      "Anti-Corruption Awareness",
+      "Anti-Money Laundering Awareness",
+      "Critical Thinking"
+    ]
+  },
+  {
+    "title": "Seminar on Copyright Protection Policy in the AI Era",
+    "type": "SEMINAR PARTICIPANT",
+    "issuer": "Universitas Bhayangkara Jakarta Raya",
+    "date": "November 17, 2026",
+    "image": "/images/Sertifikat38.PNG",
+    "takeaway": "Actively participated in a seminar discussing copyright protection policies in the era of Artificial Intelligence, exploring regulatory challenges, journalism transformation, and the evolving digital ecosystem.",
+    "skills": [
+      "Copyright & Intellectual Property",
+      "Artificial Intelligence Awareness",
+      "Digital Media Literacy",
+      "Regulatory Awareness"
+    ]
+  }
+]

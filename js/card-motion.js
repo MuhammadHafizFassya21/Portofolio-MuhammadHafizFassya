@@ -21,9 +21,8 @@
     return Math.min(row.indexOf(card), 4) * 0.08;
   }
 
-  document.querySelectorAll(HOVER_CARDS).forEach(function (card) { card.classList.add('motion-hover'); });
-
-  document.querySelectorAll(HOVER_CARDS + ', ' + PANELS).forEach(function (card) {
+  function enter(card) {
+    if (card.matches(HOVER_CARDS)) card.classList.add('motion-hover');
     // Slide only, never fade: a card hidden until it is in view blinks on a fast scroll.
     card.dataset.motion = '';
     card.style.transform = 'translateY(70px)';
@@ -31,7 +30,7 @@
     Motion.inView(card, function () {
       animate(card, { y: [70, 0] }, { type: 'spring', stiffness: 90, damping: 16, delay: rowDelay(card) });
     });
-  });
+  }
 
   // Cards passing under a resting cursor must not light up: no hover while the page moves fast.
   var root = document.documentElement;
@@ -56,9 +55,21 @@
     }, 100);
   }, { passive: true });
 
-  Motion.hover(HOVER_CARDS, function (card) {
+  function hover(card) {
     var spring = { type: 'spring', stiffness: 320, damping: 20 };
     animate(card, { y: -8, scale: 1.02 }, spring);
     return function () { animate(card, { y: 0, scale: 1 }, spring); };
-  });
+  }
+
+  // Skips cards already set up, so it can run again once the data cards exist.
+  function setUp() {
+    var fresh = function (selector) {
+      return Array.from(document.querySelectorAll(selector)).filter(function (card) { return !('motion' in card.dataset); });
+    };
+    var cards = fresh(HOVER_CARDS);
+    if (cards.length) Motion.hover(cards, hover);
+    cards.concat(fresh(PANELS)).forEach(enter);
+  }
+  setUp();
+  window.portfolio.ready.then(setUp);
 })();
